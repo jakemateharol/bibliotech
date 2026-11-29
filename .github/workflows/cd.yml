@@ -1,0 +1,126 @@
+name: CD
+
+# Entrega continua: al integrar en main (o al publicar una etiqueta vX.Y.Z)
+# 1) publica las imágenes en GitHub Container Registry con la versión del archivo VERSION (1.0.0)
+# 2) crea la etiqueta git vX.Y.Z  3) despliega en Render (HTTPS)  4) prueba de humo sobre la URL pública.
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+concurrency:
+  group: cd-produccion
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Versión
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      owner: ${{ steps.v.outputs.owner }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="$(tr -d '[:space:]' < VERSION)"; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          echo "### Versión: \`$V\`" >> "$GITHUB_STEP_SUMMARY"
+
+  imagenes:
+    name: Imagen ${{ matrix.componente }}
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        componente: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Login en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir y publicar
+        uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.componente }}
+          push: true
+          tags: |
+            ghcr.io/${{ needs.version.outputs.owner }}/bibliotech-${{ matrix.componente }}:${{ needs.version.outputs.version }}
+            ghcr.io/${{ needs.version.outputs.owner }}/bibliotech-${{ matrix.componente }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.version.outputs.version }}
+          cache-from: type=gha,scope=${{ matrix.componente }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.componente }}
+
+  etiqueta:
+    name: Etiqueta v${{ needs.version.outputs.version }}
+    needs: [version, imagenes]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          T="v${{ needs.version.outputs.version }}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$T" > /dev/null; then
+            echo "La etiqueta $T ya existe"
+          else
+            git tag "$T" && git push origin "$T"
+          fi
+
+  desplegar:
+    name: Desplegar en Render (HTTPS)
+    needs: [version, imagenes]
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: produccion
+      url: ${{ vars.APP_URL }}
+    env:
+      HOOK_BACKEND: ${{ secrets.RENDER_DEPLOY_HOOK_BACKEND }}
+      HOOK_FRONTEND: ${{ secrets.RENDER_DEPLOY_HOOK_FRONTEND }}
+      APP_URL: ${{ vars.APP_URL }}
+      IMG: ghcr.io/${{ needs.version.outputs.owner }}/bibliotech
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Comprobar configuración
+        run: |
+          if [ -z "$HOOK_BACKEND" ] || [ -z "$HOOK_FRONTEND" ] || [ -z "$APP_URL" ]; then
+            echo "::error::Faltan los secretos RENDER_DEPLOY_HOOK_BACKEND / RENDER_DEPLOY_HOOK_FRONTEND o la variable APP_URL"
+            exit 1
+          fi
+
+      # El deploy hook de Render acepta imgURL: se despliega exactamente la versión publicada.
+      - name: Desplegar backend
+        run: curl -fsS -X POST "$HOOK_BACKEND&imgURL=$(jq -rn --arg u "$IMG-backend:$VERSION" '$u|@uri')" -o /dev/null
+
+      - name: Desplegar frontend
+        run: curl -fsS -X POST "$HOOK_FRONTEND&imgURL=$(jq -rn --arg u "$IMG-frontend:$VERSION" '$u|@uri')" -o /dev/null
+
+      - name: Prueba de humo HTTPS
+        run: |
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$APP_URL/api/libros" || true)
+            echo "Intento $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "### Desplegado: $APP_URL (HTTP 200 en /api/libros)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::La aplicación no respondió por HTTPS"
+          exit 1
