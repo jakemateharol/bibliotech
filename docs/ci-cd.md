@@ -90,7 +90,7 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 | `NVD_API_KEY` | Secret | OWASP Dependency-Check (opcional: sin ella el paso se omite con aviso y el CI no falla) | nvd.nist.gov/developers/request-an-api-key (gratis) |
 | `RENDER_DEPLOY_HOOK_BACKEND` | Secret | Desplegar backend | Render → servicio backend → Settings → Deploy Hook |
 | `RENDER_DEPLOY_HOOK_FRONTEND` | Secret | Desplegar frontend | Render → servicio frontend → Settings → Deploy Hook |
-| `APP_URL` | Variable | Prueba de humo HTTPS | URL `https://...onrender.com` del frontend |
+| `APP_URL` | Variable | Prueba de humo HTTPS | URL del frontend: `https://bibliotech-frontend-o8zi.onrender.com` |
 
 `GITHUB_TOKEN` lo crea GitHub automáticamente para publicar en GHCR.
 
@@ -114,6 +114,15 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 3. Copia la URL HTTPS del backend en la variable `BACKEND_URL` del frontend (Render) y la del frontend en `APP_URL` (GitHub).
 4. Copia los Deploy Hooks a los secretos `RENDER_DEPLOY_HOOK_*`.
 5. Desde entonces, cada merge en `main` despliega la versión exacta (`imgURL=...:1.0.0`) y comprueba `https://<app>/api/libros`.
+
+URLs reales asignadas por Render:
+
+| Servicio | URL HTTPS |
+|---|---|
+| Frontend (`APP_URL`) | https://bibliotech-frontend-o8zi.onrender.com |
+| Backend (`BACKEND_URL` del frontend) | https://bibliotech-backend-jwrg.onrender.com |
+
+El frontend reenvía `/api` al backend: `GET https://bibliotech-frontend-o8zi.onrender.com/api/libros` devuelve los mismos datos que `GET https://bibliotech-backend-jwrg.onrender.com/api/libros`.
 
 ## 6. Contenedores
 
