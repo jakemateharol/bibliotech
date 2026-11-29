@@ -8,8 +8,10 @@ Estado al 29/11/2026: release `1.0.0` en `main`, CD en verde y la app desplegada
 **Ya generadas (29/11/2026, ejecuciones reales, insertadas en los informes):** N° 31 `u1-mvn-verify`, 32 `u1-jacoco-resumen`,
 33 `u1-jacoco-model`, 34 `u1-jacoco-prestamoservice`, 36 `u1-ng-test`, 37 `u1-newman`, 38 `u1-cypress`, 39 `u1-pantalla-libros`,
 40 `u1-pantalla-prestamos` (en `docs/evidencias/`, cada consola con su `.txt`) y 47-48 `u2-jmeter-nominal` / `u2-jmeter-estres`
-(en `docs/evidencias-u2/`, con `.txt` y `u2-jmeter-hallazgo-dni.txt`). SonarCloud solo como texto (`u2-sonarcloud.txt`):
-la página no carga en modo headless, así que la captura N° 16 sigue pendiente.
+(en `docs/evidencias-u2/`, con `.txt` y `u2-jmeter-hallazgo-dni.txt`). SonarCloud también como texto (`u2-sonarcloud.txt`).
+Después se añadieron: las capturas de `docs/evidencias_bibliotech.docx` (camino básico, PR, ruleset, CI, CD, GHCR, etiqueta, HTTPS),
+`u2-https-prestamos` y `u2-sonarcloud-gate` (de `docs/capturas_finales.docx`; la de SonarCloud es el PR #24) y N° 43-45
+`u2-compose-up.txt`, `u2-compose-ps` y `u2-compose-app` (Docker local con las imágenes 1.0.2). Todas están insertadas en los informes.
 
 Para insertar las demás en los informes: guárdalas con el nombre de la columna *Archivo* y pide regenerar los PDF.
 

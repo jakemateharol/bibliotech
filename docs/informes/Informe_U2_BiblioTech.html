@@ -137,8 +137,8 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-fallido-pr5.png" alt=""><figcaption>CI FALLIDO del PR #5: el job Seguridad falla en <code>npm audit</code></figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-corregido-pr5.png" alt=""><figcaption>Causa y corrección en el PR #5: commit <code>9e886fc</code> y segundo intento en verde</figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-exitoso.png" alt=""><figcaption>CI EXITOSO tras la corrección: Backend, Frontend, Seguridad y SonarCloud</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-sonarcloud-gate.png" alt=""><figcaption>SonarCloud · PR #24 (<code>develop</code> → <code>main</code>): quality gate Passed, 0 issues nuevos</figcaption></figure>
 </div>
-<p class="nota">Pendiente de captura: SonarCloud: quality gate aprobado (<code>docs/evidencias-u2/u2-sonarcloud-gate.png</code>)</p>
 <!--/EVID-U2-CI-->
 
 <h2>5. Contenedores</h2>
@@ -153,7 +153,9 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
 docker compose up -d --build
 docker compose ps</pre>
 <!--EVID-U2-DOCKER-->
-<p class="nota">Pendiente de captura: <code>docker compose ps</code>: db, backend y frontend en ejecución (<code>docs/evidencias-u2/u2-compose-ps.png</code>)</p>
+<div class="figs">
+<figure style="width:100%"><img src="../evidencias-u2/u2-compose-ps.png" alt=""><figcaption><code>docker compose ps</code>: db (healthy), backend y frontend con las imágenes 1.0.2 (<code>u2-compose-ps.txt</code>, <code>u2-compose-up.txt</code>)</figcaption></figure>
+</div>
 <!--/EVID-U2-DOCKER-->
 
 <h2>6. Entrega y despliegue continuo · <code>.github/workflows/cd.yml</code></h2>
@@ -173,8 +175,8 @@ en <code>*.onrender.com</code>. Las credenciales de la base las genera Render y 
 <figure style="width:32%"><img src="../evidencias-u2/u2-tag-v1.0.0.png" alt=""><figcaption>Etiqueta <code>v1.0.0</code> creada por el pipeline</figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-https-backend.png" alt=""><figcaption>Backend por HTTPS: <code>GET /api/libros</code> devuelve JSON</figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-https-libros.png" alt=""><figcaption>Frontend publicado con HTTPS mostrando el catálogo del backend desplegado</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-https-prestamos.png" alt=""><figcaption>Préstamo registrado en la URL pública tras corregir el 403 (CORS)</figcaption></figure>
 </div>
-<p class="nota">Pendiente de captura: Préstamo registrado en la URL pública tras corregir el 403 (CORS) (<code>docs/evidencias-u2/u2-https-prestamos.png</code>)</p>
 <!--/EVID-U2-CD-->
 
 <h2>7. Estrategia de entrega y rollback</h2>
