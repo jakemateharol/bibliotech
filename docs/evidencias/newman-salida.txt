@@ -1,0 +1,124 @@
+newman
+
+BiblioTech API
+
+□ Libros (RN-01)
+└ GET libros · 200
+  GET http://localhost:8080/api/libros [200 OK, 246B, 472ms]
+  √  Status 200
+  √  Devuelve un arreglo
+
+└ POST libro válido · 201
+  POST http://localhost:8080/api/libros [201 Created, 371B, 668ms]
+  √  Status 201
+  √  Estado calculado DISPONIBLE
+
+└ POST libro sin ISBN · 400
+  POST http://localhost:8080/api/libros [400 Bad Request, 320B, 17ms]
+  √  Status 400
+  √  Mensaje contiene "ISBN es obligatorio"
+
+└ POST libro ejemplares negativos · 400
+  POST http://localhost:8080/api/libros [400 Bad Request, 343B, 12ms]
+  √  Status 400
+  √  Mensaje contiene "0 o más"
+
+└ POST libro ISBN duplicado · 409
+  POST http://localhost:8080/api/libros [409 Conflict, 364B, 13ms]
+  √  Status 409
+  √  Mensaje contiene "ya está registrado"
+
+└ POST libro agotado (borde 0) · 201
+  POST http://localhost:8080/api/libros [201 Created, 374B, 9ms]
+  √  Status 201
+  √  Estado NO_DISPONIBLE
+
+└ GET libro por id · 200
+  GET http://localhost:8080/api/libros/1 [200 OK, 366B, 15ms]
+  √  Status 200
+  √  ISBN correcto
+
+└ GET libro inexistente · 404
+  GET http://localhost:8080/api/libros/999999 [404 Not Found, 350B, 6ms]
+  √  Status 404
+
+□ Estudiantes (RN-02)
+└ POST estudiante · 201 ACTIVO
+  POST http://localhost:8080/api/estudiantes [201 Created, 324B, 16ms]
+  √  Status 201
+  √  Estado inicial ACTIVO aunque se envíe otro
+
+└ POST estudiante DNI duplicado · 409
+  POST http://localhost:8080/api/estudiantes [409 Conflict, 360B, 6ms]
+  √  Status 409
+  √  Mensaje contiene "ya está registrado"
+
+└ POST estudiante sin nombre · 400
+  POST http://localhost:8080/api/estudiantes [400 Bad Request, 319B, 5ms]
+  √  Status 400
+  √  Mensaje contiene "nombre es obligatorio"
+
+└ GET estudiantes · 200
+  GET http://localhost:8080/api/estudiantes [200 OK, 321B, 24ms]
+  √  Status 200
+
+□ Préstamos (RN-03 / RN-04)
+└ POST préstamo válido · 201
+  POST http://localhost:8080/api/prestamos [201 Created, 523B, 65ms]
+  √  Status 201
+  √  Préstamo ACTIVO
+  √  Bajó un ejemplar (2 → 1)
+
+└ POST préstamo libro sin ejemplares · 409
+  POST http://localhost:8080/api/prestamos [409 Conflict, 364B, 10ms]
+  √  Status 409
+  √  Mensaje contiene "no tiene ejemplares"
+
+└ POST préstamo libro inexistente · 404
+  POST http://localhost:8080/api/prestamos [404 Not Found, 350B, 10ms]
+  √  Status 404
+
+└ POST préstamo sin libroId · 400
+  POST http://localhost:8080/api/prestamos [400 Bad Request, 333B, 8ms]
+  √  Status 400
+
+└ GET préstamos · 200
+  GET http://localhost:8080/api/prestamos [200 OK, 520B, 16ms]
+  √  Status 200
+
+└ PUT devolución · 200 DEVUELTO
+  PUT http://localhost:8080/api/prestamos/1/devolucion [200 OK, 520B, 13ms]
+  √  Status 200
+  √  Estado DEVUELTO
+  √  Subió el ejemplar (1 → 2)
+
+└ PUT devolución repetida · 409
+  PUT http://localhost:8080/api/prestamos/1/devolucion [409 Conflict, 352B, 6ms]
+  √  Status 409
+  √  Mensaje contiene "ya fue devuelto"
+
+└ PUT devolución inexistente · 404
+  PUT http://localhost:8080/api/prestamos/999999/devolucion [404 Not Found, 354B, 7ms]
+  √  Status 404
+  √  Mensaje contiene "No existe el préstamo"
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                20 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                20 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                20 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                37 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 3s                                          │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 2.4kB (approx)                             │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 69ms [min: 5ms, max: 668ms, s.d.: 170ms] │
+└─────────────────────────────────────────────────────────────────┘
+EXIT=0

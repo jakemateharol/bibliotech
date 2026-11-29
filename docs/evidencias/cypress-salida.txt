@@ -1,0 +1,129 @@
+It looks like this is your first time using Cypress: 16.4.0
+
+[33m❯[39m  Verifying Cypress can run D:\APRUEBAS\_qa_tmp\cypress-cache\16.4.0\Cypress
+[32m✔[39m  Verified Cypress!       D:\APRUEBAS\_qa_tmp\cypress-cache\16.4.0\Cypress
+
+Opening Cypress...
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.4.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.22.3 (D:\APRUEBAS\_qa_tmp\npm-cache\_npx\387698761821791d\node_modules\nod │
+  │                 e\bin\node.exe)                                                                │
+  │ Specs:          3 found (01-registrar-libro.cy.ts, 02-registrar-estudiante.cy.ts, 03-prestar-d │
+  │                 evolver.cy.ts)                                                                 │
+  │ Searched:       cypress/e2e/**/*.cy.ts                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  01-registrar-libro.cy.ts                                                        (1 of 3)
+
+
+  Flujo 1 · Registrar un libro (RN-01)
+    √ registra un libro y aparece en el catálogo como DISPONIBLE (2159ms)
+    √ muestra las validaciones si falta el ISBN o los ejemplares son negativos (726ms)
+
+
+  2 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     01-registrar-libro.cy.ts                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  02-registrar-estudiante.cy.ts                                                   (2 of 3)
+
+
+  Flujo 2 · Registrar un estudiante (RN-02)
+    √ registra un estudiante ACTIVO y queda disponible para prestar (1136ms)
+    √ rechaza un DNI repetido con el mensaje del backend (529ms)
+
+
+  2 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     02-registrar-estudiante.cy.ts                                                    │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  03-prestar-devolver.cy.ts                                                       (3 of 3)
+
+
+  Flujo 3 · Prestar y devolver un libro (RN-03 / RN-04)
+    √ al prestar baja un ejemplar y al devolver se restituye (1328ms)
+    √ rechaza el préstamo de un libro sin ejemplares (565ms)
+
+
+  2 passing (2s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     03-prestar-devolver.cy.ts                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  01-registrar-libro.cy.ts                 00:02        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  02-registrar-estudiante.cy.ts            00:01        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  03-prestar-devolver.cy.ts                00:01        2        2        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:06        6        6        -        -        -  
+
+EXIT=0
