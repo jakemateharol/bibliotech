@@ -128,4 +128,36 @@ class ValidadorLibroTest {
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
     }
+
+    @Test
+    @DisplayName("Valor límite: ISBN de 20 caracteres es válido; de 21 se rechaza con 400")
+    void isbnMasLargoQueLaColumnaSeRechaza() {
+        // Arrange
+        Libro limite = new Libro("12345678901234567890", "Java", "Gosling", 1);
+        Libro largo = new Libro("123456789012345678901", "Java", "Gosling", 1);
+
+        // Act
+        ApiException error = assertThrows(ApiException.class, () -> ValidadorLibro.validar(largo));
+
+        // Assert
+        assertDoesNotThrow(() -> ValidadorLibro.validar(limite));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+        assertEquals("El ISBN no puede tener más de 20 caracteres", error.getMessage());
+    }
+
+    @Test
+    @DisplayName("Un título o un autor de más de 255 caracteres se rechaza con 400")
+    void tituloOAutorMasLargoQueLaColumnaSeRechaza() {
+        // Arrange
+        Libro tituloLargo = new Libro("978-1", "x".repeat(256), "Gosling", 1);
+        Libro autorLargo = new Libro("978-1", "Java", "x".repeat(256), 1);
+
+        // Act
+        ApiException e1 = assertThrows(ApiException.class, () -> ValidadorLibro.validar(tituloLargo));
+        ApiException e2 = assertThrows(ApiException.class, () -> ValidadorLibro.validar(autorLargo));
+
+        // Assert
+        assertEquals("El título y el autor no pueden tener más de 255 caracteres", e1.getMessage());
+        assertEquals(HttpStatus.BAD_REQUEST, e2.getStatus());
+    }
 }

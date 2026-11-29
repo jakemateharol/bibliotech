@@ -5,6 +5,16 @@ Guarda las capturas de U1 en `docs/evidencias/` y las de U2 en `docs/evidencias-
 
 Estado al 29/11/2026: release `1.0.0` en `main`, CD en verde y la app desplegada con HTTPS en Render.
 
+**Ya generadas (29/11/2026, ejecuciones reales, insertadas en los informes):** N° 31 `u1-mvn-verify`, 32 `u1-jacoco-resumen`,
+33 `u1-jacoco-model`, 34 `u1-jacoco-prestamoservice`, 36 `u1-ng-test`, 37 `u1-newman`, 38 `u1-cypress`, 39 `u1-pantalla-libros`,
+40 `u1-pantalla-prestamos` (en `docs/evidencias/`, cada consola con su `.txt`) y 47-48 `u2-jmeter-nominal` / `u2-jmeter-estres`
+(en `docs/evidencias-u2/`, con `.txt` y `u2-jmeter-hallazgo-dni.txt`). SonarCloud también como texto (`u2-sonarcloud.txt`).
+Después se añadieron: las capturas de `docs/evidencias_bibliotech.docx` (camino básico, PR, ruleset, CI, CD, GHCR, etiqueta, HTTPS),
+`u2-https-prestamos` y `u2-sonarcloud-gate` (de `docs/capturas_finales.docx`; la de SonarCloud es el PR #24) y N° 43-45
+`u2-compose-up.txt`, `u2-compose-ps` y `u2-compose-app` (Docker local con las imágenes 1.0.2). Todas están insertadas en los informes.
+
+Para insertar las demás en los informes: guárdalas con el nombre de la columna *Archivo* y pide regenerar los PDF.
+
 **Orden:** A (navegador) → B (terminal en tu PC, sin Docker) → C (Docker) → D (JMeter) → E (cuando tengas `NVD_API_KEY`).
 
 ## URLs reales del proyecto
@@ -64,9 +74,9 @@ Estado al 29/11/2026: release `1.0.0` en `main`, CD en verde y la app desplegada
 
 | N° | Informe | Sección | Qué capturar | Comando | Archivo |
 |---|---|---|---|---|---|
-| 30 | U1 | Resultados por nivel | `mvn test`: `Tests run: 61, Failures: 0` y `BUILD SUCCESS` | `cd backend` → `./mvnw test` | `docs/evidencias/u1-mvn-test.png` |
+| 30 | U1 | Resultados por nivel | `mvn test`: `Tests run: 65, Failures: 0` y `BUILD SUCCESS` | `cd backend` → `./mvnw test` | `docs/evidencias/u1-mvn-test.png` |
 | 31 | U1 | Cobertura | `mvn verify`: `All coverage checks have been met` y `BUILD SUCCESS` | `cd backend` → `./mvnw verify` | `docs/evidencias/u1-mvn-verify.png` |
-| 32 | U1 | Cobertura | Reporte JaCoCo general (líneas 94,7 %, ramas 97,8 %) | Abrir `backend/target/site/jacoco/index.html` (tras el N° 31) | `docs/evidencias/u1-jacoco-resumen.png` |
+| 32 | U1 | Cobertura | Reporte JaCoCo general (líneas 94,9 %, ramas 98,3 %) | Abrir `backend/target/site/jacoco/index.html` (tras el N° 31) | `docs/evidencias/u1-jacoco-resumen.png` |
 | 33 | U1 | Cobertura (clases con menor cobertura) | Paquete `model` (`Prestamo` 18/24 líneas, `Estudiante` 16/20) | `index.html` → `upeu.bibliotech_v2.model` | `docs/evidencias/u1-jacoco-model.png` |
 | 34 | U1 | Cobertura | `PrestamoService` al 100 % (líneas y ramas) | `index.html` → `service` → `PrestamoService` | `docs/evidencias/u1-jacoco-prestamoservice.png` |
 | 35 | U1 | Camino básico | Clases de camino básico en verde (6 + 3) | IntelliJ → clic derecho en `unitarias/CaminoBasico*Test` → Run | `docs/evidencias/u1-camino-basico-tests.png` |

@@ -1,0 +1,14 @@
+Creating summariser <summary>
+Created the tree successfully using performance/bibliotech-carga.jmx
+Starting standalone test @ 2026 Nov 29 16:09:25 PET (1795986565199)
+summary +   2302 in 00:00:05 =  503.6/s Avg:     1 Min:     0 Max:    25 Err:     0 (0.00%) Active: 1 Started: 78 Finished: 77
+summary +   9699 in 00:00:16 =  600.8/s Avg:     1 Min:     0 Max:    17 Err:     0 (0.00%) Active: 0 Started: 400 Finished: 400
+summary =  12001 in 00:00:21 =  579.3/s Avg:     1 Min:     0 Max:    25 Err:     0 (0.00%)
+... end of run
+
+Etiqueta                           Muestras  Media ms  p95 ms  Error %    req/s
+Total                                 12001      1.09     2.0     0.00    582.1
+POST /api/prestamos                    4000      1.43     2.0     0.00    200.6
+POST /api/libros (stock 100000)           1     25.00    25.0     0.00     40.0
+POST /api/estudiantes (datos)          4000      1.23     2.0     0.00    200.6
+GET /api/libros                        4000      0.60     1.0     0.00    200.9

@@ -5,11 +5,11 @@
 <title>Informe Producto U2 · Pipeline CI/CD y despliegue · BiblioTech</title>
 <style>
   @page { size: A4; margin: 18mm 16mm; }
-  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1d2733; line-height: 1.45; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #1d2733; line-height: 1.4; }
   h1 { font-size: 19pt; color: #1f3a5f; margin: 0 0 4px; }
   h2 { font-size: 13pt; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 2px; margin-top: 18px; }
   h3 { font-size: 11pt; margin: 12px 0 4px; }
-  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 9pt; }
   th, td { border: 1px solid #c4ccd6; padding: 4px 6px; text-align: left; vertical-align: top; }
   th { background: #e8eef5; }
   code, pre { font-family: Consolas, monospace; font-size: 9pt; }
@@ -19,6 +19,10 @@
   .pend { color: #9a5b00; font-weight: 600; }
   .nota { background: #fff7e0; border-left: 4px solid #f2b134; padding: 6px 10px; }
   .salto { page-break-before: always; }
+  .figs { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  figure { margin: 0 0 6px; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #c4ccd6; display: block; }
+  figcaption { font-size: 8pt; color: #4a5563; margin-top: 2px; }
   .flujo { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; margin: 8px 0; }
   .etapa { flex: 1 1 0; min-width: 0; border: 1.5px solid #1f3a5f; border-radius: 6px; padding: 4px 5px; font-size: 7.4pt; line-height: 1.3; background: #f4f7fb; overflow-wrap: anywhere; }
   .etapa code { font-size: 7pt; overflow-wrap: anywhere; }
@@ -33,11 +37,12 @@
 <div class="portada">
   <h1>Producto Académico U2 · Pipeline CI/CD y despliegue</h1>
   <p><b>Sistema:</b> BiblioTech V2 (Spring Boot 4 · Angular 22 · PostgreSQL 17)<br>
-  <b>Curso:</b> Pruebas y Despliegue de Software<br>
-  <b>Autor (proyecto individual):</b> ______________________________________________<br>
-  <b>Docente:</b> ______________________________________________<br>
+  <b>Autor (proyecto individual):</b> Harol Atoccsa<br>
+  <b>Universidad:</b> Universidad Peruana Unión · E.P. Ingeniería de Sistemas<br>
+  <b>Curso:</b> Pruebas y Despliegue del Software<br>
+  <b>Unidad:</b> Unidad 2 · Pipeline CI/CD y despliegue<br>
   <b>Repositorio:</b> https://github.com/jakemateharol/bibliotech<br>
-  <b>Imágenes:</b> ghcr.io/jakemateharol/bibliotech-backend:1.0.0 · ghcr.io/jakemateharol/bibliotech-frontend:1.0.0<br>
+  <b>Imágenes:</b> ghcr.io/jakemateharol/bibliotech-backend:1.0.2 · ghcr.io/jakemateharol/bibliotech-frontend:1.0.2 (1.0.1: CORS · 1.0.2: validación de longitud, H5)<br>
   <b>URL pública (HTTPS):</b> https://bibliotech-frontend-o8zi.onrender.com<br>
   <b>Fecha:</b> 29 de noviembre de 2026</p>
 </div>
@@ -45,7 +50,7 @@
 <h2>1. Resumen</h2>
 <p>Se construyó el camino automático que lleva BiblioTech desde GitHub hasta producción: cada cambio se compila, se prueba,
 se mide su cobertura y calidad y se escanean sus dependencias (CI). Al integrar en <code>main</code>, el backend y el frontend
-se empaquetan en contenedores, las imágenes se publican en GitHub Container Registry con la versión <b>1.0.0</b> y el sistema
+se empaquetan en contenedores, las imágenes se publican en GitHub Container Registry con versión semántica (<b>1.0.0</b>, <b>1.0.1</b> y <b>1.0.2</b>) y el sistema
 se despliega con HTTPS (CD).</p>
 
 <h2>2. Diagrama del pipeline (del commit al despliegue)</h2>
@@ -61,8 +66,8 @@ se despliega con HTTPS (CD).</p>
   <div class="flecha">→</div>
   <div class="etapa"><b>7 · Integración</b>Merge en <code>develop</code> → PR de release a <code>main</code> (ruleset: PR y CI obligatorios)</div><div class="flecha">→</div>
   <div class="etapa cd"><b>8 · Empaquetado</b>GitHub Actions <code>cd.yml</code> · Docker Buildx · Dockerfiles multi-stage</div><div class="flecha">→</div>
-  <div class="etapa cd"><b>9 · Registro</b>GitHub Container Registry · <code>:1.0.0</code>, <code>:latest</code> · etiqueta git <code>v1.0.0</code></div><div class="flecha">→</div>
-  <div class="etapa cd"><b>10 · Despliegue</b>Render · Deploy Hook con <code>imgURL=…:1.0.0</code> · health check <code>/api/libros</code></div><div class="flecha">→</div>
+  <div class="etapa cd"><b>9 · Registro</b>GitHub Container Registry · <code>:VERSION</code> (1.0.2), <code>:latest</code> · etiqueta git <code>vVERSION</code></div><div class="flecha">→</div>
+  <div class="etapa cd"><b>10 · Despliegue</b>Render · Deploy Hook con <code>imgURL=…:1.0.2</code> · health check <code>/api/libros</code></div><div class="flecha">→</div>
   <div class="etapa cd"><b>11 · Verificación</b><code>curl</code> sobre <code>https://…/api/libros</code> (HTTP 200): nginx → Spring Boot → PostgreSQL</div>
 </div>
 <p>Verde: integración continua (cada push y PR). Naranja: entrega continua (merge en <code>main</code> o etiqueta <code>vX.Y.Z</code>).
@@ -84,8 +89,10 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
   <tr><td>5</td><td><code>feature/ci-cd → develop</code></td><td>ci.yml, cd.yml, Dockerfiles, docker-compose, Render</td><td>❌ → corregido (9e886fc) → ✅</td></tr>
   <tr><td>6</td><td><code>feature/rendimiento → develop</code></td><td>Plan JMeter</td><td>✅</td></tr>
   <tr><td>7</td><td><code>feature/documentacion → develop</code></td><td>README, documentación e informes</td><td>❌ → corregido (7a42bda) → ✅</td></tr>
-  <tr><td>8</td><td><code>feature/informes → develop</code></td><td>Hallazgos, cobertura, estrategia de entrega, diagrama, ruleset</td><td>ver Actions</td></tr>
-  <tr><td>9</td><td><code>develop → main</code></td><td>Release 1.0.0</td><td>pendiente</td></tr>
+  <tr><td>8</td><td><code>feature/informes → develop</code></td><td>Hallazgos, cobertura, estrategia de entrega, diagrama, ruleset</td><td>✅</td></tr>
+  <tr><td>9</td><td><code>develop → main</code></td><td>Release 1.0.0</td><td>✅</td></tr>
+  <tr><td>26</td><td><code>fix/cors-produccion → develop</code></td><td>Corrección de CORS en producción (sección 11)</td><td>✅</td></tr>
+  <tr><td>27</td><td><code>develop → main</code></td><td>Release 1.0.1</td><td>✅</td></tr>
 </table>
 <p>PR en GitHub: <code>https://github.com/jakemateharol/bibliotech/pulls?q=is%3Apr</code> (#1 a #8 hacia <code>develop</code>; los fallos de los PR #5 y #7 están documentados en las secciones 4 y 10).</p>
 <h3>Revisión en un proyecto individual</h3>
@@ -100,7 +107,13 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
   <tr><td>6</td><td>Riesgos y pendientes anotados para PR siguientes</td><td>Comentario de revisión (por ejemplo, el riesgo de concurrencia de RN-03 en el PR #1)</td></tr>
   <tr><td>7</td><td>Fusión con merge commit, para no romper las ramas encadenadas</td><td><code>gh pr merge --merge</code></td></tr>
 </table>
-<p class="nota">Insertar captura de la lista de PR fusionados (GitHub → Pull requests → Closed).</p>
+<!--EVID-U2-PR-->
+<div class="figs">
+<figure style="width:32%"><img src="../evidencias-u2/u2-prs-fusionados.png" alt=""><figcaption>Pull requests fusionados (Git Flow): <code>feature/*</code> → <code>develop</code> → <code>main</code></figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-pr8-autorrevision.png" alt=""><figcaption>Checklist de autorrevisión en el PR #8</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-main-protegida.png" alt=""><figcaption>Ruleset «Proteger main»: PR y checks obligatorios; sin borrado ni force-push</figcaption></figure>
+</div>
+<!--/EVID-U2-PR-->
 
 <h2>4. Integración continua · <code>.github/workflows/ci.yml</code></h2>
 <p>Se ejecuta en cada push a <code>main</code>, <code>develop</code> y <code>feature/**</code> y en cada PR hacia <code>develop</code> o <code>main</code>.</p>
@@ -111,16 +124,24 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
   <tr><td>SonarCloud</td><td>Organización <code>harol-bibliotech</code>, proyecto <code>harol-bibliotech_bibliotech</code>: descarga reportes de cobertura → análisis → <code>sonar.qualitygate.wait=true</code> (en PR y en main)</td><td>Quality gate no aprobado</td></tr>
   <tr><td>Seguridad</td><td><b>OWASP Dependency-Check</b> (<code>mvn org.owasp:dependency-check-maven:check</code>, base NVD en caché; se omite con aviso si falta <code>NVD_API_KEY</code>) + <code>npm audit</code></td><td>Vulnerabilidad con CVSS ≥ 7 o severidad <i>high</i></td></tr>
 </table>
-<p>Resultados locales de los mismos comandos: <span class="ok">backend 61/61 ✔, JaCoCo 94,7 % líneas / 97,8 % ramas; frontend 23/23 ✔, lint sin errores, build correcto.</span></p>
+<p>Resultados locales de los mismos comandos: <span class="ok">backend 65/65 ✔, JaCoCo 94,9 % líneas / 98,3 % ramas; frontend 23/23 ✔, lint sin errores, build correcto.</span></p>
 <table>
   <tr><th>Ejecución</th><th>Run</th><th>Causa</th><th>Corrección</th></tr>
   <tr><td>Fallida (PR #5)</td><td><code>46281307650</code></td><td>Job Seguridad: <code>npm audit</code> encontró 2 vulnerabilidades altas (<code>@angular/router</code> ≤ 22.2.0 y <code>zod</code> &lt; 4.6.6)</td><td>Commit <code>9e886fc</code>: <code>@angular/*</code> 22.3.0 y <code>zod</code> 4.6.7 → run <code>46282810491</code> en verde</td></tr>
   <tr><td>Fallida (PR #7)</td><td><code>46283266592</code></td><td>Job Seguridad: la rama usaba el <code>ci.yml</code> anterior y OWASP se ejecutó sin <code>NVD_API_KEY</code> → <code>NvdApiException: NVD Returned Status Code: 524</code></td><td>Commit <code>7a42bda</code>: merge de <code>develop</code> (OWASP opcional sin clave) → run <code>46284115030</code> en verde</td></tr>
   <tr><td>Exitosa</td><td><code>46284115030</code></td><td colspan="2">Los 4 jobs en verde: Backend, Frontend, SonarCloud (quality gate) y Seguridad</td></tr>
 </table>
-<p class="nota">Insertar capturas: ejecución del workflow CI en verde (4 jobs), resumen de cobertura, uso de caché y quality gate de SonarCloud.</p>
+<p>SonarCloud (API, 29/11/2026, rama <code>main</code>): quality gate <b>OK</b>, cobertura 94,7 %, 0 bugs, 0 vulnerabilidades, 0 code smells, 0 % de duplicación, 1005 líneas (<code>docs/evidencias-u2/u2-sonarcloud.txt</code>).</p>
+<!--EVID-U2-CI-->
+<div class="figs">
+<figure style="width:32%"><img src="../evidencias-u2/u2-ci-fallido-pr5.png" alt=""><figcaption>CI FALLIDO del PR #5: el job Seguridad falla en <code>npm audit</code></figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-ci-corregido-pr5.png" alt=""><figcaption>Causa y corrección en el PR #5: commit <code>9e886fc</code> y segundo intento en verde</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-ci-exitoso.png" alt=""><figcaption>CI EXITOSO tras la corrección: Backend, Frontend, Seguridad y SonarCloud</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-sonarcloud-gate.png" alt=""><figcaption>SonarCloud · PR #24 (<code>develop</code> → <code>main</code>): quality gate Passed, 0 issues nuevos</figcaption></figure>
+</div>
+<!--/EVID-U2-CI-->
 
-<h2 class="salto">5. Contenedores</h2>
+<h2>5. Contenedores</h2>
 <table>
   <tr><th>Archivo</th><th>Etapas</th><th>Detalles</th></tr>
   <tr><td><code>backend/Dockerfile</code></td><td>1) <code>eclipse-temurin:21-jdk</code>: <code>dependency:go-offline</code> + <code>package</code> · 2) <code>eclipse-temurin:21-jre</code></td><td>Capa de dependencias reutilizable, usuario sin privilegios, <code>SPRING_PROFILES_ACTIVE=prod</code></td></tr>
@@ -131,18 +152,32 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
 <pre>cp .env.example .env
 docker compose up -d --build
 docker compose ps</pre>
+<!--EVID-U2-DOCKER-->
+<div class="figs">
+<figure style="width:100%"><img src="../evidencias-u2/u2-compose-ps.png" alt=""><figcaption><code>docker compose ps</code>: db (healthy), backend y frontend con las imágenes 1.0.2 (<code>u2-compose-ps.txt</code>, <code>u2-compose-up.txt</code>)</figcaption></figure>
+</div>
+<!--/EVID-U2-DOCKER-->
 
 <h2>6. Entrega y despliegue continuo · <code>.github/workflows/cd.yml</code></h2>
 <table>
   <tr><th>Job</th><th>Qué hace</th></tr>
-  <tr><td>Versión</td><td>Lee <code>VERSION</code> (1.0.0) o la etiqueta <code>vX.Y.Z</code></td></tr>
-  <tr><td>Imágenes</td><td>Construye backend y frontend con Buildx (caché GHA) y publica <code>ghcr.io/&lt;usuario&gt;/bibliotech-{backend,frontend}:1.0.0</code> y <code>:latest</code> con <code>GITHUB_TOKEN</code></td></tr>
-  <tr><td>Etiqueta</td><td>Crea la etiqueta git <code>v1.0.0</code> si no existe</td></tr>
+  <tr><td>Versión</td><td>Lee <code>VERSION</code> (1.0.0; hoy 1.0.2) o la etiqueta <code>vX.Y.Z</code></td></tr>
+  <tr><td>Imágenes</td><td>Construye backend y frontend con Buildx (caché GHA) y publica <code>ghcr.io/&lt;usuario&gt;/bibliotech-{backend,frontend}:&lt;VERSION&gt;</code> y <code>:latest</code> con <code>GITHUB_TOKEN</code></td></tr>
+  <tr><td>Etiqueta</td><td>Crea la etiqueta git <code>v&lt;VERSION&gt;</code> si no existe (<code>v1.0.0</code>, <code>v1.0.1</code>, <code>v1.0.2</code>)</td></tr>
   <tr><td>Desplegar</td><td>Llama a los Deploy Hooks de Render con <code>imgURL</code> de la versión exacta y hace una prueba de humo sobre <code>https://…/api/libros</code> (HTTP 200)</td></tr>
 </table>
 <p>Render (<code>render.yaml</code>) crea PostgreSQL, el backend y el frontend en el plan gratuito, con <b>HTTPS automático</b>
 en <code>*.onrender.com</code>. Las credenciales de la base las genera Render y se inyectan como variables.</p>
-<p class="nota">Insertar capturas: workflow CD en verde, paquetes en GitHub → Packages con la etiqueta 1.0.0, y la aplicación abierta por HTTPS (candado del navegador) en /libros y /prestamos.</p>
+<!--EVID-U2-CD-->
+<div class="figs">
+<figure style="width:32%"><img src="../evidencias-u2/u2-cd-run.png" alt=""><figcaption>CD en verde: versión → imágenes → etiqueta → despliegue en Render (HTTPS)</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-ghcr-1.0.0.png" alt=""><figcaption>GHCR: <code>bibliotech-backend</code> con las etiquetas <code>latest</code> y <code>1.0.0</code></figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-tag-v1.0.0.png" alt=""><figcaption>Etiqueta <code>v1.0.0</code> creada por el pipeline</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-https-backend.png" alt=""><figcaption>Backend por HTTPS: <code>GET /api/libros</code> devuelve JSON</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-https-libros.png" alt=""><figcaption>Frontend publicado con HTTPS mostrando el catálogo del backend desplegado</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-https-prestamos.png" alt=""><figcaption>Préstamo registrado en la URL pública tras corregir el 403 (CORS)</figcaption></figure>
+</div>
+<!--/EVID-U2-CD-->
 
 <h2>7. Estrategia de entrega y rollback</h2>
 <p><b>Elegida: el despliegue sin caída de Render (rolling de una instancia con health check).</b> En cada despliegue, Render levanta la instancia
@@ -173,7 +208,7 @@ Con <code>ddl-auto=update</code> solo se agregan columnas, así que la versión 
   <tr><td>Pruebas</td><td>H2 en memoria (<code>src/test/resources/application.properties</code>)</td></tr>
 </table>
 
-<h2 class="salto">9. Pruebas de rendimiento · JMeter</h2>
+<h2>9. Pruebas de rendimiento · JMeter</h2>
 <p>Plan <code>performance/bibliotech-carga.jmx</code> (JMeter 5.6), parametrizable con <code>-JUSUARIOS</code>, <code>-JRAMPA</code>,
 <code>-JITERACIONES</code>, <code>-JSLA_MS</code>, <code>-JHOST</code>, <code>-JPROTOCOL</code>.</p>
 <table>
@@ -186,10 +221,23 @@ Con <code>ddl-auto=update</code> solo se agregan columnas, así que la versión 
 jmeter -n -t performance/bibliotech-carga.jmx -JUSUARIOS=200 -JRAMPA=20 -l performance/resultados/estres.jtl -e -o performance/resultados/estres</pre>
 <table>
   <tr><th>Escenario</th><th>Usuarios</th><th>Muestras</th><th>Tiempo medio</th><th>p95</th><th>Errores</th><th>Rendimiento</th></tr>
-  <tr><td>Nominal</td><td>50</td><td>____</td><td>____ ms</td><td>____ ms</td><td>____ %</td><td>____ req/s</td></tr>
-  <tr><td>Estrés</td><td>200</td><td>____</td><td>____ ms</td><td>____ ms</td><td>____ %</td><td>____ req/s</td></tr>
+  <tr><td>Nominal</td><td>50</td><td>3001</td><td>1,76 ms</td><td>3 ms</td><td class="ok">0,00 %</td><td>285,2 req/s</td></tr>
+  <tr><td>Estrés</td><td>200</td><td>12001</td><td>1,09 ms</td><td>2 ms</td><td class="ok">0,00 %</td><td>582,1 req/s</td></tr>
 </table>
-<p class="nota">Completar la tabla con el reporte HTML de JMeter (<code>performance/resultados/*/index.html</code>) e insertar su captura.</p>
+<p>Ejecutado el 29/11/2026 con JMeter 5.6.3 contra el backend local (perfil con H2, el mismo equipo genera la carga), con 20 iteraciones por usuario.
+Todas las peticiones cumplieron el SLA de 1000 ms. No es una medida de Render: el plan gratuito limita CPU y se suspende sin tráfico.</p>
+<p><b>Hallazgo H5 (corregido):</b> la primera ejecución terminó con <b>66,64 % de errores</b> (2000 de 3001): las 1000 peticiones
+<code>POST /api/estudiantes</code> devolvieron <b>500</b> y, sin estudiante, los 1000 préstamos devolvieron 400. El plan generaba el DNI con
+<code>${__UUID()}</code> (36 caracteres) y la columna <code>dni</code> admite 15; el backend no validaba la longitud y la base respondía
+<code>Value too long for column "DNI CHARACTER VARYING(15)"</code>. Corrección: <code>ValidadorEstudiante</code> y <code>ValidadorLibro</code>
+devuelven 400 al superar el largo de columna (4 pruebas nuevas) y el plan genera DNI de ≤ 15 caracteres. Repetida la carga: 0 % de errores. Se entrega como versión de parche <b>1.0.2</b>.
+Salidas: <code>docs/evidencias-u2/u2-jmeter-*.txt</code>.</p>
+<!--EVID-U2-JMETER-->
+<div class="figs">
+<figure style="width:80%"><img src="../evidencias-u2/u2-jmeter-nominal-estadisticas.png" alt=""><figcaption>JMeter · nominal (50 usuarios): estadísticas del reporte HTML (<code>u2-jmeter-nominal.png</code>, <code>.txt</code>)</figcaption></figure>
+<figure style="width:80%"><img src="../evidencias-u2/u2-jmeter-estres-estadisticas.png" alt=""><figcaption>JMeter · estrés (200 usuarios): estadísticas del reporte HTML (<code>u2-jmeter-estres.png</code>, <code>.txt</code>)</figcaption></figure>
+</div>
+<!--/EVID-U2-JMETER-->
 
 <h2>10. Escaneo de dependencias (OWASP)</h2>
 <p>El job <i>Seguridad</i> ejecuta <b>OWASP Dependency-Check</b> sobre las dependencias del backend (configurado en <code>pom.xml</code>:
@@ -205,11 +253,25 @@ Dependabot propone actualizaciones semanales de Maven y npm hacia <code>develop<
 y el CI volvió a verde, con <code>npm audit</code> en 0 vulnerabilidades.</p>
 <p class="nota">Cuando se configure <code>NVD_API_KEY</code>, añadir el resultado de OWASP Dependency-Check del backend (artefacto <i>owasp-dependency-check</i>). Mientras falte la clave, el paso se omite con aviso.</p>
 
-<h2>11. Conclusiones</h2>
+<h2>11. Hallazgo en producción · CORS bloqueaba los POST</h2>
+<table>
+  <tr><th>Aspecto</th><th>Detalle</th></tr>
+  <tr><td>Síntoma</td><td>En <code>https://bibliotech-frontend-o8zi.onrender.com</code> los GET funcionaban, pero registrar libro (<code>/libros</code>) y registrar estudiante (<code>/prestamos</code>) fallaban con <b>Error 403</b>.</td></tr>
+  <tr><td>Cómo se detectó</td><td>Prueba manual en la URL pública y reproducción con curl enviando el header del navegador:<br><code>curl -X POST -H "Origin: https://bibliotech-frontend-o8zi.onrender.com" -H "Content-Type: application/json" -d '{}' …/api/estudiantes</code> → <code>403 Invalid CORS request</code> (igual por el proxy del frontend y directo al backend). La prueba de humo del CD no lo detectó porque hace un GET sin <code>Origin</code>.</td></tr>
+  <tr><td>Causa</td><td><code>WebConfig</code> lee los orígenes permitidos de <code>app.cors.origenes</code>, cuyo valor por defecto era <code>http://localhost:4200</code>. En Render no había variable de CORS, así que el backend rechazaba el origen real del frontend (nginx reenvía el header <code>Origin</code> que envía el navegador).</td></tr>
+  <tr><td>Corrección (PR #26)</td><td>Orígenes desde la variable <code>CORS_ALLOWED_ORIGINS</code>: <code>http://localhost:4200</code> por defecto en dev; obligatoria en <code>prod</code> (sin valor por defecto, para fallar al arrancar en vez de rechazar en silencio). Definida en <code>render.yaml</code> y en Render con la URL del frontend, y en <code>docker-compose</code>. Nueva prueba <code>CorsWebTest</code> (origen permitido → 201, preflight → 200, origen ajeno → 403): 61 pruebas, JaCoCo 94,7 % / 97,8 %.</td></tr>
+  <tr><td>Entrega</td><td><code>VERSION</code> 1.0.1 (la etiqueta <code>v1.0.0</code> ya existía). Release PR #27 y CD <code>https://github.com/jakemateharol/bibliotech/actions/runs/46304840337</code>: imágenes <code>1.0.1</code> y etiqueta <code>v1.0.1</code>.</td></tr>
+  <tr><td>Incidencia en el despliegue</td><td>El primer intento del CD desplegó la 1.0.1 antes de crear la variable en Render: el backend no arrancó y Render mantuvo la 1.0.0 en servicio (sin caída, por el despliegue con health check). Tras crear <code>CORS_ALLOWED_ORIGINS</code> se re-ejecutó el job <i>Desplegar en Render</i> (intento 2 del mismo run).</td></tr>
+  <tr><td>Verificación</td><td>Con <code>Origin: https://bibliotech-frontend-o8zi.onrender.com</code>: preflight <code>OPTIONS</code> → 200 con <code>Access-Control-Allow-Origin</code>; <code>POST /api/estudiantes</code> → <b>201</b>; <code>POST /api/libros</code> → <b>201</b>. Con otro origen sigue → 403.</td></tr>
+</table>
+<p>Lección: la prueba de humo debe imitar al navegador. Queda como mejora añadir al CD un <code>POST</code> o un preflight con el header <code>Origin</code>.</p>
+
+<h2>12. Conclusiones</h2>
 <ul>
-  <li>El pipeline automatiza compilación, 84 pruebas (61 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad (OWASP) en cada cambio.</li>
+  <li>El pipeline automatiza compilación, 88 pruebas (65 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad (OWASP) en cada cambio.</li>
   <li>Las imágenes multi-stage separan compilación y ejecución: la imagen final no contiene JDK, Maven ni Node, y corre sin privilegios.</li>
-  <li>La versión 1.0.0 se publica y despliega de forma reproducible: la misma imagen probada es la que se ejecuta en producción por HTTPS.</li>
+  <li>Las versiones 1.0.0, 1.0.1 y 1.0.2 se publican y despliegan de forma reproducible: la misma imagen probada es la que se ejecuta en producción por HTTPS.</li>
+  <li>El defecto de CORS en producción se detectó, se reprodujo con curl, se cubrió con una prueba automática y se corrigió con una versión de parche (1.0.1).</li>
   <li>Las credenciales nunca se escriben en el repositorio: viven en <code>.env</code> local, GitHub Secrets y las variables de Render.</li>
 </ul>
 
