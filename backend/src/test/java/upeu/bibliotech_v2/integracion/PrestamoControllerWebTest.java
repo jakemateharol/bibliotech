@@ -63,6 +63,25 @@ class PrestamoControllerWebTest {
     }
 
     @Test
+    @DisplayName("POST /api/prestamos sin estudianteId → 400 y no llama al servicio")
+    void registrarSinEstudianteDevuelve400() throws Exception {
+        // Act + Assert
+        mvc.perform(post("/api/prestamos").contentType(MediaType.APPLICATION_JSON).content("{\"libroId\":1}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Debe indicar estudianteId y libroId"));
+        verifyNoInteractions(prestamoService);
+    }
+
+    @Test
+    @DisplayName("POST /api/prestamos con cuerpo null → 400 y no llama al servicio")
+    void registrarCuerpoNullDevuelve400() throws Exception {
+        // Act + Assert
+        mvc.perform(post("/api/prestamos").contentType(MediaType.APPLICATION_JSON).content("null"))
+                .andExpect(status().isBadRequest());
+        verifyNoInteractions(prestamoService);
+    }
+
+    @Test
     @DisplayName("POST /api/prestamos libro sin ejemplares → 409")
     void sinEjemplaresDevuelve409() throws Exception {
         // Arrange
