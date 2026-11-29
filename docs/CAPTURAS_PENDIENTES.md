@@ -64,7 +64,7 @@ Estado al 29/11/2026: release `1.0.0` en `main`, CD en verde y la app desplegada
 
 | N° | Informe | Sección | Qué capturar | Comando | Archivo |
 |---|---|---|---|---|---|
-| 30 | U1 | Resultados por nivel | `mvn test`: `Tests run: 58, Failures: 0` y `BUILD SUCCESS` | `cd backend` → `./mvnw test` | `docs/evidencias/u1-mvn-test.png` |
+| 30 | U1 | Resultados por nivel | `mvn test`: `Tests run: 61, Failures: 0` y `BUILD SUCCESS` | `cd backend` → `./mvnw test` | `docs/evidencias/u1-mvn-test.png` |
 | 31 | U1 | Cobertura | `mvn verify`: `All coverage checks have been met` y `BUILD SUCCESS` | `cd backend` → `./mvnw verify` | `docs/evidencias/u1-mvn-verify.png` |
 | 32 | U1 | Cobertura | Reporte JaCoCo general (líneas 94,7 %, ramas 97,8 %) | Abrir `backend/target/site/jacoco/index.html` (tras el N° 31) | `docs/evidencias/u1-jacoco-resumen.png` |
 | 33 | U1 | Cobertura (clases con menor cobertura) | Paquete `model` (`Prestamo` 18/24 líneas, `Estudiante` 16/20) | `index.html` → `upeu.bibliotech_v2.model` | `docs/evidencias/u1-jacoco-model.png` |

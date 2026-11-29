@@ -56,7 +56,7 @@ cd frontend && npm ci && npm start        # proxy /api → localhost:8080
 
 | Comando (carpeta) | Qué ejecuta | Resultado |
 |---|---|---|
-| `./mvnw test` (backend) | 58 pruebas: unitarias AAA, camino básico, Mockito, `@WebMvcTest`, `@SpringBootTest` (H2, no necesita PostgreSQL) | 58 ✔ |
+| `./mvnw test` (backend) | 61 pruebas: unitarias AAA, camino básico, Mockito, `@WebMvcTest` (incluye CORS), `@SpringBootTest` (H2, no necesita PostgreSQL) | 61 ✔ |
 | `./mvnw verify` (backend) | Lo anterior + reporte y umbral JaCoCo ≥ 80 % | líneas 94,7 % · ramas 97,8 % |
 | `npx ng test --watch=false --coverage` (frontend) | 23 pruebas Angular (TestBed + HttpTestingController) con cobertura | 23 ✔ · líneas 97,65 % |
 | `npx cypress run` (e2e, app levantada) | 3 flujos E2E | 6 ✔ |
@@ -76,7 +76,7 @@ Salidas guardadas en `docs/evidencias/`.
 | Workflow | Disparador | Jobs |
 |---|---|---|
 | `ci.yml` | push a `main`, `develop`, `feature/**` y PR a `develop`/`main` | backend (`mvn verify` + JaCoCo) · frontend (lint, `ng test`, build) · SonarCloud (PR y main) · OWASP Dependency-Check + `npm audit` · caché de Maven y npm |
-| `cd.yml` | push a `main` o etiqueta `vX.Y.Z` | imágenes `ghcr.io/<usuario>/bibliotech-{backend,frontend}:1.0.0` y `latest` · etiqueta `v1.0.0` · despliegue en Render (HTTPS) · prueba de humo |
+| `cd.yml` | push a `main` o etiqueta `vX.Y.Z` | imágenes `ghcr.io/<usuario>/bibliotech-{backend,frontend}:<VERSION>` (hoy 1.0.1) y `latest` · etiqueta `v<VERSION>` · despliegue en Render (HTTPS) · prueba de humo |
 
 Ramas: `main` (producción) ← `develop` (integración) ← `feature/*`. Configuración de GitHub, SonarCloud y Render: [docs/ci-cd.md](docs/ci-cd.md).
 Sin contraseñas en el repositorio: `.env` local (ignorado por git), GitHub Secrets y variables de Render.
