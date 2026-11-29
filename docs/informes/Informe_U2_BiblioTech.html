@@ -93,6 +93,11 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
   <tr><td>9</td><td><code>develop → main</code></td><td>Release 1.0.0</td><td>✅</td></tr>
   <tr><td>26</td><td><code>fix/cors-produccion → develop</code></td><td>Corrección de CORS en producción (sección 11)</td><td>✅</td></tr>
   <tr><td>27</td><td><code>develop → main</code></td><td>Release 1.0.1</td><td>✅</td></tr>
+  <tr><td>28</td><td><code>docs/hallazgo-cors → develop</code></td><td>Hallazgo de CORS en el informe</td><td>✅</td></tr>
+  <tr><td>29</td><td><code>feature/evidencias-informes → develop</code></td><td>Validación de longitud (H5, 500 → 400), evidencias reales, versión 1.0.2</td><td>✅</td></tr>
+  <tr><td>30</td><td><code>feature/capturas-finales → develop</code></td><td>Capturas HTTPS, SonarCloud y <code>docker compose</code></td><td>✅</td></tr>
+  <tr><td>31</td><td><code>develop → main</code></td><td>Release 1.0.2</td><td>✅</td></tr>
+  <tr><td>32 · 33</td><td><code>docs/sonarcloud-main → develop → main</code></td><td>Captura de SonarCloud de <code>main</code> (95,0 %)</td><td>✅</td></tr>
 </table>
 <p>PR en GitHub: <code>https://github.com/jakemateharol/bibliotech/pulls?q=is%3Apr</code> (#1 a #8 hacia <code>develop</code>; los fallos de los PR #5 y #7 están documentados en las secciones 4 y 10).</p>
 <h3>Revisión en un proyecto individual</h3>
@@ -134,10 +139,10 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
 <p>SonarCloud (API, 29/11/2026, rama <code>main</code>): quality gate <b>Passed</b>, cobertura <b>95,0 %</b>, 0 bugs, 0 vulnerabilidades, 0 code smells, 0 % de duplicación, 1023 líneas (<code>docs/evidencias-u2/u2-sonarcloud.txt</code>). SonarCloud marca además 30 <i>dependency risks</i> (calificación C) en su análisis de dependencias; no bloquean el quality gate y quedan para revisar junto con OWASP (sección 10).</p>
 <!--EVID-U2-CI-->
 <div class="figs">
-<figure style="width:32%"><img src="../evidencias-u2/u2-ci-fallido-pr5.png" alt=""><figcaption>CI FALLIDO del PR #5: el job Seguridad falla en <code>npm audit</code></figcaption></figure>
+<figure style="width:49%"><img src="../evidencias-u2/u2-ci-fallido-pr5.png" alt=""><figcaption>CI FALLIDO del PR #5: el job Seguridad falla en <code>npm audit</code></figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-corregido-pr5.png" alt=""><figcaption>Causa y corrección en el PR #5: commit <code>9e886fc</code> y segundo intento en verde</figcaption></figure>
-<figure style="width:32%"><img src="../evidencias-u2/u2-ci-exitoso.png" alt=""><figcaption>CI EXITOSO tras la corrección: Backend, Frontend, Seguridad y SonarCloud</figcaption></figure>
-<figure style="width:32%"><img src="../evidencias-u2/u2-sonarcloud-main.png" alt=""><figcaption>SonarCloud · rama <code>main</code>: quality gate Passed, cobertura 95,0 %, 0 issues</figcaption></figure>
+<figure style="width:49%"><img src="../evidencias-u2/u2-ci-exitoso.png" alt=""><figcaption>CI EXITOSO tras la corrección: Backend, Frontend, Seguridad y SonarCloud</figcaption></figure>
+<figure style="width:49%"><img src="../evidencias-u2/u2-sonarcloud-main.png" alt=""><figcaption>SonarCloud · rama <code>main</code>: quality gate Passed, cobertura 95,0 %, 0 issues</figcaption></figure>
 </div>
 <!--/EVID-U2-CI-->
 
@@ -170,7 +175,7 @@ docker compose ps</pre>
 en <code>*.onrender.com</code>. Las credenciales de la base las genera Render y se inyectan como variables.</p>
 <!--EVID-U2-CD-->
 <div class="figs">
-<figure style="width:32%"><img src="../evidencias-u2/u2-cd-run.png" alt=""><figcaption>CD en verde: versión → imágenes → etiqueta → despliegue en Render (HTTPS)</figcaption></figure>
+<figure style="width:49%"><img src="../evidencias-u2/u2-cd-run.png" alt=""><figcaption>CD en verde: versión → imágenes → etiqueta → despliegue en Render (HTTPS)</figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-ghcr-1.0.0.png" alt=""><figcaption>GHCR: <code>bibliotech-backend</code> con las etiquetas <code>latest</code> y <code>1.0.0</code></figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-tag-v1.0.0.png" alt=""><figcaption>Etiqueta <code>v1.0.0</code> creada por el pipeline</figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-https-backend.png" alt=""><figcaption>Backend por HTTPS: <code>GET /api/libros</code> devuelve JSON</figcaption></figure>
@@ -202,7 +207,7 @@ Con <code>ddl-auto=update</code> solo se agregan columnas, así que la versión 
 <table>
   <tr><th>Elemento</th><th>Implementación</th></tr>
   <tr><td>Sin contraseñas en el repositorio</td><td><code>.env</code> ignorado por git; <code>application-prod.properties</code> solo con <code>${DB_*}</code> sin valores por defecto; búsqueda <code>git grep</code> de password/secret/token sin hallazgos reales</td></tr>
-  <tr><td>GitHub Secrets</td><td><code>SONAR_TOKEN</code>, <code>NVD_API_KEY</code>, <code>RENDER_DEPLOY_HOOK_BACKEND</code>, <code>RENDER_DEPLOY_HOOK_FRONTEND</code>; variable <code>APP_URL</code></td></tr>
+  <tr><td>GitHub Secrets</td><td><code>SONAR_TOKEN</code>, <code>RENDER_DEPLOY_HOOK_BACKEND</code>, <code>RENDER_DEPLOY_HOOK_FRONTEND</code>; variable <code>APP_URL</code>. <code>NVD_API_KEY</code> es <b>opcional y no está creada</b>: sin ella el paso OWASP Dependency-Check se omite con un aviso y el CI no falla.</td></tr>
   <tr><td>Perfil <code>dev</code></td><td><code>application-dev.properties</code>: PostgreSQL local, <code>show-sql=true</code>; perfil por defecto</td></tr>
   <tr><td>Perfil <code>prod</code></td><td><code>application-prod.properties</code>: credenciales del entorno, pool reducido, sin stacktrace ni mensajes internos en errores</td></tr>
   <tr><td>Pruebas</td><td>H2 en memoria (<code>src/test/resources/application.properties</code>)</td></tr>
@@ -268,7 +273,7 @@ y el CI volvió a verde, con <code>npm audit</code> en 0 vulnerabilidades.</p>
 
 <h2>12. Conclusiones</h2>
 <ul>
-  <li>El pipeline automatiza compilación, 88 pruebas (65 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad (OWASP) en cada cambio.</li>
+  <li>El pipeline automatiza compilación, 88 pruebas (65 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad de dependencias con <code>npm audit</code> en cada cambio. OWASP Dependency-Check queda configurado en <code>pom.xml</code> y en el CI, pendiente de la clave NVD.</li>
   <li>Las imágenes multi-stage separan compilación y ejecución: la imagen final no contiene JDK, Maven ni Node, y corre sin privilegios.</li>
   <li>Las versiones 1.0.0, 1.0.1 y 1.0.2 se publican y despliegan de forma reproducible: la misma imagen probada es la que se ejecuta en producción por HTTPS.</li>
   <li>El defecto de CORS en producción se detectó, se reprodujo con curl, se cubrió con una prueba automática y se corrigió con una versión de parche (1.0.1).</li>

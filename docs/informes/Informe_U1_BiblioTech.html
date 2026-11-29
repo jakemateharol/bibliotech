@@ -21,6 +21,14 @@
   .figs { display: flex; flex-wrap: wrap; gap: 6px 10px; }
   figure { margin: 0 0 6px; page-break-inside: avoid; }
   figure img { width: 100%; border: 1px solid #c4ccd6; display: block; }
+  .piramide { display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 6px 0; }
+  .nivel { text-align: center; padding: 5px 8px; border-radius: 4px; font-size: 8.5pt; line-height: 1.3; }
+  .nivel b { display: block; font-size: 9.5pt; }
+  .n3 { width: 46%; background: #fde2c8; border: 1.5px solid #c46f1f; }
+  .n2 { width: 70%; background: #dbe8f6; border: 1.5px solid #1f3a5f; }
+  .n1 { width: 94%; background: #d7efdf; border: 1.5px solid #1e6b45; }
+  pre.codigo { font-size: 7.4pt; line-height: 1.25; white-space: pre; padding: 5px 7px; margin: 4px 0 8px; }
+  pre.codigo b { color: #b3261e; }
   figcaption { font-size: 8pt; color: #4a5563; margin-top: 2px; }
 </style>
 </head>
@@ -92,6 +100,17 @@ pruebas en todos los niveles. Resultados obtenidos al ejecutar las suites:</p>
   <tr><td>API</td><td>Postman + Newman</td><td><code>postman/coleccion.json</code></td><td>8 requests</td><td><b>20 requests</b></td></tr>
 </table>
 
+<h3>Pirámide de pruebas de BiblioTech (cantidades reales)</h3>
+<div class="piramide">
+  <div class="nivel n3"><b>E2E y API · 26</b>Cypress 6 pruebas (3 flujos) · Newman 20 requests (37 aserciones)</div>
+  <div class="nivel n2"><b>Integración y componentes · 46</b><code>@WebMvcTest</code> 18 · <code>@SpringBootTest</code> + H2 5 · Angular (TestBed) 23</div>
+  <div class="nivel n1"><b>Unitarias · 42</b>JUnit AAA (validadores) 19 · camino básico 9 (6 + 3) · Mockito 14</div>
+</div>
+<p>La base es la más ancha porque las pruebas unitarias son rápidas (milisegundos, sin Spring ni base de datos) y baratas de mantener: ahí
+se prueban todas las reglas y todos los caminos. En el medio se comprueba que las piezas encajan (controladores, JPA con H2, componentes
+Angular), con un costo mayor por prueba. Arriba hay pocas pruebas porque son lentas y frágiles (levantan backend y frontend), así que
+solo cubren los flujos de punta a punta que ve el usuario.</p>
+
 <h3>Técnicas de diseño</h3>
 <ul>
   <li><b>Partición de equivalencia:</b> campos con valor, vacíos y nulos; estudiante ACTIVO y no ACTIVO.</li>
@@ -103,7 +122,32 @@ pruebas en todos los niveles. Resultados obtenidos al ejecutar las suites:</p>
 
 <h2>6. Prueba del camino básico</h2>
 <h3>6.1 <code>registrarPrestamo()</code> · V(G) = 5 predicados + 1 = 6 (16 aristas − 12 nodos + 2 = 6)</h3>
-<p>Predicados: P1 ¿libro existe? · P2 ¿ejemplares &gt; 0? · P3 ¿estudiante existe? · P4 ¿ACTIVO? · P5 ¿activos &lt; 3?</p>
+<p>Predicados: P1 ¿libro existe? · P2 ¿ejemplares &gt; 0? · P3 ¿estudiante existe? · P4 ¿ACTIVO? · P5 ¿activos &lt; 3?
+Código real (<code>PrestamoService.java</code>, anotaciones <code>@Transactional</code> omitidas) con el número de nodo del grafo en rojo:</p>
+<pre class="codigo">public Prestamo registrarPrestamo(Long estudianteId, Long libroId) {
+    Libro libro = libroRepository.findById(libroId).orElse(null);
+    if (libro == null) {                                                // <b>1</b>  P1
+        throw ApiException.noEncontrado("No existe el libro " + libroId);   // <b>2</b>
+    }
+    if (libro.getEjemplaresDisponibles() &lt;= 0) {                        // <b>3</b>  P2
+        throw ApiException.conflicto("El libro no tiene ejemplares disponibles");   // <b>4</b>
+    }
+    Estudiante estudiante = estudianteRepository.findById(estudianteId).orElse(null);
+    if (estudiante == null) {                                           // <b>5</b>  P3
+        throw ApiException.noEncontrado("No existe el estudiante " + estudianteId);   // <b>6</b>
+    }
+    if (!estudiante.estaActivo()) {                                     // <b>7</b>  P4
+        throw ApiException.conflicto("El estudiante no está ACTIVO");   // <b>8</b>
+    }
+    long activos = prestamoRepository.countByEstudianteIdAndEstado(estudianteId, Prestamo.ACTIVO);
+    if (activos &gt;= LIMITE_PRESTAMOS_ACTIVOS) {                          // <b>9</b>  P5
+        throw ApiException.conflicto("El estudiante ya tiene " + LIMITE_PRESTAMOS_ACTIVOS + " préstamos activos");   // <b>10</b>
+    }
+    libro.prestarEjemplar();                                            // <b>11</b>
+    libroRepository.save(libro);
+    return prestamoRepository.save(new Prestamo(estudiante, libro, LocalDate.now(), Prestamo.ACTIVO));
+}                                                                       // <b>F</b></pre>
+
 <table>
   <tr><th>Camino</th><th>Recorrido</th><th>Datos de entrada</th><th>Resultado esperado</th><th>Obtenido</th></tr>
   <tr><td>C1</td><td>1-2-F</td><td>libro inexistente</td><td>404</td><td class="ok">✔</td></tr>
@@ -114,6 +158,21 @@ pruebas en todos los niveles. Resultados obtenidos al ejecutar las suites:</p>
   <tr><td>C6</td><td>1-3-5-7-9-11-F</td><td>datos válidos, 2 activos</td><td>préstamo ACTIVO, ejemplares 2 → 1</td><td class="ok">✔</td></tr>
 </table>
 <h3>6.2 <code>devolverLibro()</code> · V(G) = 2 + 1 = 3 (7 aristas − 6 nodos + 2 = 3)</h3>
+<pre class="codigo">public Prestamo devolverLibro(Long prestamoId) {
+    Prestamo prestamo = prestamoRepository.findById(prestamoId).orElse(null);
+    if (prestamo == null) {                                             // <b>1</b>  P1
+        throw ApiException.noEncontrado("No existe el préstamo " + prestamoId);   // <b>2</b>
+    }
+    if (!prestamo.estaActivo()) {                                       // <b>3</b>  P2
+        throw ApiException.conflicto("El préstamo ya fue devuelto");    // <b>4</b>
+    }
+    Libro libro = prestamo.getLibro();                                  // <b>5</b>
+    libro.devolverEjemplar();
+    libroRepository.save(libro);
+    prestamo.setEstado(Prestamo.DEVUELTO);
+    return prestamoRepository.save(prestamo);
+}                                                                       // <b>F</b></pre>
+
 <table>
   <tr><th>Camino</th><th>Recorrido</th><th>Datos</th><th>Esperado</th><th>Obtenido</th></tr>
   <tr><td>C1</td><td>1-2-F</td><td>préstamo inexistente</td><td>404</td><td class="ok">✔</td></tr>
