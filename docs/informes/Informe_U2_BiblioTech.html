@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe Producto U2 · Pipeline CI/CD y despliegue · BiblioTech</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1d2733; line-height: 1.45; }
+  h1 { font-size: 19pt; color: #1f3a5f; margin: 0 0 4px; }
+  h2 { font-size: 13pt; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 2px; margin-top: 18px; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
+  th, td { border: 1px solid #c4ccd6; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8eef5; }
+  code, pre { font-family: Consolas, monospace; font-size: 9pt; }
+  pre { background: #f4f6f9; border: 1px solid #dde3ea; padding: 6px 8px; white-space: pre-wrap; }
+  .portada { border: 2px solid #1f3a5f; padding: 14px 18px; margin-bottom: 14px; }
+  .ok { color: #1e6b45; font-weight: 600; }
+  .pend { color: #9a5b00; font-weight: 600; }
+  .nota { background: #fff7e0; border-left: 4px solid #f2b134; padding: 6px 10px; }
+  .salto { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>Producto Académico U2 · Pipeline CI/CD y despliegue</h1>
+  <p><b>Sistema:</b> BiblioTech V2 (Spring Boot 4 · Angular 22 · PostgreSQL 17)<br>
+  <b>Curso:</b> Pruebas y Despliegue de Software<br>
+  <b>Integrantes:</b> ______________________________________________<br>
+  <b>Docente:</b> ______________________________________________<br>
+  <b>Repositorio:</b> https://github.com/jakemateharol/bibliotech<br>
+  <b>Imágenes:</b> ghcr.io/jakemateharol/bibliotech-backend:1.0.0 · ghcr.io/jakemateharol/bibliotech-frontend:1.0.0<br>
+  <b>URL pública (HTTPS):</b> ______________________________________________<br>
+  <b>Fecha:</b> 29 de noviembre de 2026</p>
+</div>
+
+<h2>1. Resumen</h2>
+<p>Se construyó el camino automático que lleva BiblioTech desde GitHub hasta producción: cada cambio se compila, se prueba,
+se mide su cobertura y calidad y se escanean sus dependencias (CI). Al integrar en <code>main</code>, el backend y el frontend
+se empaquetan en contenedores, las imágenes se publican en GitHub Container Registry con la versión <b>1.0.0</b> y el sistema
+se despliega con HTTPS (CD).</p>
+
+<h2>2. Estrategia de ramas y pull requests</h2>
+<table>
+  <tr><th>Rama</th><th>Propósito</th><th>Protección</th></tr>
+  <tr><td><code>main</code></td><td>Producción. Cada merge dispara <code>cd.yml</code></td><td>Solo por PR desde <code>develop</code>, CI en verde, 1 aprobación</td></tr>
+  <tr><td><code>develop</code></td><td>Integración</td><td>Solo por PR desde <code>feature/*</code>, CI en verde</td></tr>
+  <tr><td><code>feature/*</code></td><td>Una funcionalidad por rama</td><td>Commits convencionales (<code>feat:</code>, <code>test:</code>, <code>ci:</code>, <code>perf:</code>, <code>docs:</code>)</td></tr>
+</table>
+<table>
+  <tr><th>#</th><th>Pull request</th><th>Contenido</th></tr>
+  <tr><td>1</td><td><code>feature/reglas-negocio → develop</code></td><td>RN-01 a RN-04, endpoints, perfiles dev/prod</td></tr>
+  <tr><td>2</td><td><code>feature/pruebas-backend → develop</code></td><td>JUnit, camino básico, Mockito, WebMvcTest, SpringBootTest, JaCoCo</td></tr>
+  <tr><td>3</td><td><code>feature/frontend-pantallas → develop</code></td><td>Pantallas /libros y /prestamos con pruebas Angular</td></tr>
+  <tr><td>4</td><td><code>feature/e2e-postman → develop</code></td><td>Cypress y colección Postman</td></tr>
+  <tr><td>5</td><td><code>feature/ci-cd → develop</code></td><td>ci.yml, cd.yml, Dockerfiles, docker-compose, Render</td></tr>
+  <tr><td>6</td><td><code>feature/rendimiento → develop</code></td><td>Plan JMeter</td></tr>
+  <tr><td>7</td><td><code>feature/documentacion → develop</code></td><td>README, documentación e informes</td></tr>
+  <tr><td>8</td><td><code>develop → main</code></td><td>Release 1.0.0</td></tr>
+</table>
+<p>PR en GitHub: <code>https://github.com/jakemateharol/bibliotech/pulls?q=is%3Apr</code> (#1 a #7 hacia <code>develop</code>; el #5 tuvo un primer run fallido, documentado en la sección 8).</p>
+<p class="nota">Insertar captura de la lista de PR fusionados (GitHub → Pull requests → Closed).</p>
+
+<h2>3. Integración continua · <code>.github/workflows/ci.yml</code></h2>
+<p>Se ejecuta en cada push a <code>main</code>, <code>develop</code> y <code>feature/**</code> y en cada PR hacia <code>develop</code> o <code>main</code>.</p>
+<table>
+  <tr><th>Job</th><th>Pasos</th><th>Criterio de fallo</th></tr>
+  <tr><td>Backend</td><td>Java 21 con <b>caché de Maven</b> → <code>mvn -B verify</code> → resumen de cobertura → artefactos (JaCoCo, surefire)</td><td>Alguna prueba falla o JaCoCo &lt; 80 % en líneas o ramas</td></tr>
+  <tr><td>Frontend</td><td>Node 24 con <b>caché de npm</b> → <code>npm ci</code> → <code>ng lint</code> → <code>ng test --watch=false</code> (con cobertura) → <code>ng build</code></td><td>Error de lint, prueba fallida o build roto</td></tr>
+  <tr><td>SonarCloud</td><td>Organización <code>harol-bibliotech</code>, proyecto <code>harol-bibliotech_bibliotech</code>: descarga reportes de cobertura → análisis → <code>sonar.qualitygate.wait=true</code> (en PR y en main)</td><td>Quality gate no aprobado</td></tr>
+  <tr><td>Seguridad</td><td><b>OWASP Dependency-Check</b> (<code>mvn org.owasp:dependency-check-maven:check</code>, base NVD en caché; se omite con aviso si falta <code>NVD_API_KEY</code>) + <code>npm audit</code></td><td>Vulnerabilidad con CVSS ≥ 7 o severidad <i>high</i></td></tr>
+</table>
+<p>Resultados locales de los mismos comandos: <span class="ok">backend 56/56 ✔, JaCoCo 94,7 % líneas / 95,7 % ramas; frontend 23/23 ✔, lint sin errores, build correcto.</span></p>
+<p class="nota">Insertar capturas: ejecución del workflow CI en verde (4 jobs), resumen de cobertura, uso de caché y quality gate de SonarCloud.</p>
+
+<h2 class="salto">4. Contenedores</h2>
+<table>
+  <tr><th>Archivo</th><th>Etapas</th><th>Detalles</th></tr>
+  <tr><td><code>backend/Dockerfile</code></td><td>1) <code>eclipse-temurin:21-jdk</code>: <code>dependency:go-offline</code> + <code>package</code> · 2) <code>eclipse-temurin:21-jre</code></td><td>Capa de dependencias reutilizable, usuario sin privilegios, <code>SPRING_PROFILES_ACTIVE=prod</code></td></tr>
+  <tr><td><code>frontend/Dockerfile</code></td><td>1) <code>node:24-alpine</code>: <code>npm ci</code> + <code>ng build</code> · 2) <code>nginx:1.29-alpine</code></td><td><code>nginx.conf.template</code> sirve la SPA y reenvía <code>/api</code> a <code>BACKEND_URL</code> (mismo origen, sin CORS)</td></tr>
+  <tr><td><code>docker-compose.yml</code></td><td>servicios <code>db</code> (postgres:17 + init.sql + healthcheck), <code>backend</code>, <code>frontend</code></td><td>Variables desde <code>.env</code>; <code>docker-compose.release.yml</code> usa las imágenes publicadas</td></tr>
+  <tr><td><code>.env.example</code></td><td colspan="2">Plantilla de variables (DB_NAME, DB_USERNAME, DB_PASSWORD, GHCR_OWNER, VERSION). El archivo <code>.env</code> real está en <code>.gitignore</code>.</td></tr>
+</table>
+<pre>cp .env.example .env
+docker compose up -d --build
+docker compose ps</pre>
+
+<h2>5. Entrega y despliegue continuo · <code>.github/workflows/cd.yml</code></h2>
+<table>
+  <tr><th>Job</th><th>Qué hace</th></tr>
+  <tr><td>Versión</td><td>Lee <code>VERSION</code> (1.0.0) o la etiqueta <code>vX.Y.Z</code></td></tr>
+  <tr><td>Imágenes</td><td>Construye backend y frontend con Buildx (caché GHA) y publica <code>ghcr.io/&lt;usuario&gt;/bibliotech-{backend,frontend}:1.0.0</code> y <code>:latest</code> con <code>GITHUB_TOKEN</code></td></tr>
+  <tr><td>Etiqueta</td><td>Crea la etiqueta git <code>v1.0.0</code> si no existe</td></tr>
+  <tr><td>Desplegar</td><td>Llama a los Deploy Hooks de Render con <code>imgURL</code> de la versión exacta y hace una prueba de humo sobre <code>https://…/api/libros</code> (HTTP 200)</td></tr>
+</table>
+<p>Render (<code>render.yaml</code>) crea PostgreSQL, el backend y el frontend en el plan gratuito, con <b>HTTPS automático</b>
+en <code>*.onrender.com</code>. Las credenciales de la base las genera Render y se inyectan como variables.</p>
+<p class="nota">Insertar capturas: workflow CD en verde, paquetes en GitHub → Packages con la etiqueta 1.0.0, y la aplicación abierta por HTTPS (candado del navegador) en /libros y /prestamos.</p>
+
+<h2>6. Gestión de secretos y perfiles</h2>
+<table>
+  <tr><th>Elemento</th><th>Implementación</th></tr>
+  <tr><td>Sin contraseñas en el repositorio</td><td><code>.env</code> ignorado por git; <code>application-prod.properties</code> solo con <code>${DB_*}</code> sin valores por defecto; búsqueda <code>git grep</code> de password/secret/token sin hallazgos reales</td></tr>
+  <tr><td>GitHub Secrets</td><td><code>SONAR_TOKEN</code>, <code>NVD_API_KEY</code>, <code>RENDER_DEPLOY_HOOK_BACKEND</code>, <code>RENDER_DEPLOY_HOOK_FRONTEND</code>; variable <code>APP_URL</code></td></tr>
+  <tr><td>Perfil <code>dev</code></td><td><code>application-dev.properties</code>: PostgreSQL local, <code>show-sql=true</code>; perfil por defecto</td></tr>
+  <tr><td>Perfil <code>prod</code></td><td><code>application-prod.properties</code>: credenciales del entorno, pool reducido, sin stacktrace ni mensajes internos en errores</td></tr>
+  <tr><td>Pruebas</td><td>H2 en memoria (<code>src/test/resources/application.properties</code>)</td></tr>
+</table>
+
+<h2 class="salto">7. Pruebas de rendimiento · JMeter</h2>
+<p>Plan <code>performance/bibliotech-carga.jmx</code> (JMeter 5.6), parametrizable con <code>-JUSUARIOS</code>, <code>-JRAMPA</code>,
+<code>-JITERACIONES</code>, <code>-JSLA_MS</code>, <code>-JHOST</code>, <code>-JPROTOCOL</code>.</p>
+<table>
+  <tr><th>Grupo</th><th>Petición</th><th>Aserciones</th></tr>
+  <tr><td>setUp</td><td>POST /api/libros con 100 000 ejemplares</td><td>201</td></tr>
+  <tr><td>Consulta</td><td>GET /api/libros</td><td>200 y tiempo ≤ SLA (1000 ms)</td></tr>
+  <tr><td>Préstamos</td><td>POST /api/estudiantes + POST /api/prestamos</td><td>201 y tiempo ≤ SLA</td></tr>
+</table>
+<pre>jmeter -n -t performance/bibliotech-carga.jmx -l performance/resultados/nominal.jtl -e -o performance/resultados/nominal
+jmeter -n -t performance/bibliotech-carga.jmx -JUSUARIOS=200 -JRAMPA=20 -l performance/resultados/estres.jtl -e -o performance/resultados/estres</pre>
+<table>
+  <tr><th>Escenario</th><th>Usuarios</th><th>Muestras</th><th>Tiempo medio</th><th>p95</th><th>Errores</th><th>Rendimiento</th></tr>
+  <tr><td>Nominal</td><td>50</td><td>____</td><td>____ ms</td><td>____ ms</td><td>____ %</td><td>____ req/s</td></tr>
+  <tr><td>Estrés</td><td>200</td><td>____</td><td>____ ms</td><td>____ ms</td><td>____ %</td><td>____ req/s</td></tr>
+</table>
+<p class="nota">Completar la tabla con el reporte HTML de JMeter (<code>performance/resultados/*/index.html</code>) e insertar su captura.</p>
+
+<h2>8. Escaneo de dependencias (OWASP)</h2>
+<p>El job <i>Seguridad</i> ejecuta <b>OWASP Dependency-Check</b> sobre las dependencias del backend (configurado en <code>pom.xml</code>:
+reportes HTML y JSON, falla con CVSS ≥ 7, excluye el alcance de pruebas) y <code>npm audit --omit=dev</code> sobre el frontend.
+Dependabot propone actualizaciones semanales de Maven y npm hacia <code>develop</code>.</p>
+<table>
+  <tr><th>Dependencia</th><th>Aviso</th><th>Severidad</th><th>Acción</th></tr>
+  <tr><td><code>@angular/router</code> 22.0.0 – 22.2.0</td><td>GHSA-62vg-58rm-qff7 y GHSA-57xq-rjx2-v5xh (DoS en SSR)</td><td>Alta</td><td>Actualizado <code>@angular/*</code> a 22.3.0</td></tr>
+  <tr><td><code>zod</code> &lt; 4.6.6 (transitiva)</td><td>GHSA-mrhx-c7xc-m3w5 (agotamiento de memoria)</td><td>Alta</td><td>Actualizado a 4.6.7</td></tr>
+</table>
+<p>Estos hallazgos los detectó el propio pipeline: el job <i>Seguridad</i> del PR #5 falló en <code>npm audit</code>
+(run <code>https://github.com/jakemateharol/bibliotech/actions/runs/46281307650</code>). Se corrigió con el commit <code>9e886fc</code>
+y el CI volvió a verde, con <code>npm audit</code> en 0 vulnerabilidades.</p>
+<p class="nota">Cuando se configure <code>NVD_API_KEY</code>, añadir el resultado de OWASP Dependency-Check del backend (artefacto <i>owasp-dependency-check</i>). Mientras falte la clave, el paso se omite con aviso.</p>
+
+<h2>9. Conclusiones</h2>
+<ul>
+  <li>El pipeline automatiza compilación, 79 pruebas (56 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad (OWASP) en cada cambio.</li>
+  <li>Las imágenes multi-stage separan compilación y ejecución: la imagen final no contiene JDK, Maven ni Node, y corre sin privilegios.</li>
+  <li>La versión 1.0.0 se publica y despliega de forma reproducible: la misma imagen probada es la que se ejecuta en producción por HTTPS.</li>
+  <li>Las credenciales nunca se escriben en el repositorio: viven en <code>.env</code> local, GitHub Secrets y las variables de Render.</li>
+</ul>
+
+</body>
+</html>
