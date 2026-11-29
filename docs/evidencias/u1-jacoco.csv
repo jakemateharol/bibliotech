@@ -1,0 +1,16 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+bibliotech_v2,upeu.bibliotech_v2.exception,ManejadorErrores,0,42,0,0,0,8,0,4,0,4
+bibliotech_v2,upeu.bibliotech_v2.exception,ApiException,0,28,0,0,0,7,0,5,0,5
+bibliotech_v2,upeu.bibliotech_v2.dto,SolicitudPrestamo,0,9,0,0,0,1,0,1,0,1
+bibliotech_v2,upeu.bibliotech_v2.validacion,ValidadorEstudiante,0,36,0,10,0,11,0,6,0,1
+bibliotech_v2,upeu.bibliotech_v2.validacion,ValidadorLibro,0,72,0,22,0,17,0,14,0,3
+bibliotech_v2,upeu.bibliotech_v2.controller,PrestamoController,0,34,1,5,0,8,1,6,0,4
+bibliotech_v2,upeu.bibliotech_v2.controller,EstudianteController,0,15,0,0,0,5,0,3,0,3
+bibliotech_v2,upeu.bibliotech_v2.controller,LibroController,0,20,0,0,0,6,0,4,0,4
+bibliotech_v2,upeu.bibliotech_v2.model,Estudiante,8,40,0,0,4,16,2,9,2,9
+bibliotech_v2,upeu.bibliotech_v2.model,Prestamo,12,46,0,0,6,18,3,10,3,10
+bibliotech_v2,upeu.bibliotech_v2.model,Libro,0,74,0,2,0,28,0,16,0,15
+bibliotech_v2,upeu.bibliotech_v2.config,WebConfig,0,29,0,0,0,7,0,2,0,2
+bibliotech_v2,upeu.bibliotech_v2.service,LibroService,0,57,0,2,0,13,0,6,0,5
+bibliotech_v2,upeu.bibliotech_v2.service,EstudianteService,0,40,0,2,0,10,0,4,0,3
+bibliotech_v2,upeu.bibliotech_v2.service,PrestamoService,0,127,0,14,0,32,0,11,0,4

@@ -1,0 +1,240 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< upeu:bibliotech_v2 >-------------------------
+[INFO] Building bibliotech_v2 1.0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/3.5.0/maven-clean-plugin-3.5.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/3.5.0/maven-clean-plugin-3.5.0.pom (5.7 kB at 7.6 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/44/maven-plugins-44.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/44/maven-plugins-44.pom (8.4 kB at 44 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/3.5.0/maven-clean-plugin-3.5.0.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/3.5.0/maven-clean-plugin-3.5.0.jar (37 kB at 91 kB/s)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ bibliotech_v2 ---
+[INFO] Deleting D:\APRUEBAS\bibliotech-mio\backend\target
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (agente) @ bibliotech_v2 ---
+[INFO] argLine set to -javaagent:D:\\APRUEBAS\\_qa_tmp\\m2\\org\\jacoco\\org.jacoco.agent\\0.8.14\\org.jacoco.agent-0.8.14-runtime.jar=destfile=D:\\APRUEBAS\\bibliotech-mio\\backend\\target\\jacoco.exec,excludes=upeu/bibliotech_v2/BibliotechV2Application.class
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bibliotech_v2 ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ bibliotech_v2 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 19 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bibliotech_v2 ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ bibliotech_v2 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ bibliotech_v2 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running @SpringBootTest · API de extremo a extremo
+16:14:43.496 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.BibliotechApiIntegrationTest]: BibliotechApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:14:43.802 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.BibliotechApiIntegrationTest
+16:14:44.033 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.BibliotechApiIntegrationTest]: BibliotechApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:14:44.038 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.BibliotechApiIntegrationTest
+16:14:44.360 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-11-29T16:14:44.953-05:00  INFO 4692 --- [           main] u.b.i.BibliotechApiIntegrationTest       : Starting BibliotechApiIntegrationTest using Java 21.0.8 with PID 4692 (started by HP in D:\APRUEBAS\bibliotech-mio\backend)
+2026-11-29T16:14:44.955-05:00  INFO 4692 --- [           main] u.b.i.BibliotechApiIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T16:14:46.697-05:00  INFO 4692 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T16:14:46.801-05:00  INFO 4692 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 3 JPA repository interfaces.
+2026-11-29T16:14:47.983-05:00  INFO 4692 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T16:14:48.165-05:00  INFO 4692 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.24.Final
+2026-11-29T16:14:50.427-05:00  INFO 4692 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T16:14:50.494-05:00  INFO 4692 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T16:14:51.128-05:00  INFO 4692 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bibliotech user=SA
+2026-11-29T16:14:51.130-05:00  INFO 4692 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T16:14:51.300-05:00  INFO 4692 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:bibliotech]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: BIBLIOTECH/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T16:14:53.201-05:00  INFO 4692 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T16:14:53.296-05:00  INFO 4692 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T16:14:53.604-05:00  INFO 4692 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T16:14:55.007-05:00  INFO 4692 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-29T16:14:55.007-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-29T16:14:55.009-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-29T16:14:55.070-05:00  INFO 4692 --- [           main] u.b.i.BibliotechApiIntegrationTest       : Started BibliotechApiIntegrationTest in 10.729 seconds (process running for 14.663)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\APRUEBAS\_qa_tmp\m2\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.19 s -- in @SpringBootTest · API de extremo a extremo
+[INFO] Running @WebMvcTest · CORS configurable por CORS_ALLOWED_ORIGINS
+2026-11-29T16:14:58.044-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.CorsWebTest]: CorsWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:58.069-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.CorsWebTest
+2026-11-29T16:14:58.070-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.CorsWebTest]: CorsWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:58.080-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.CorsWebTest
+2026-11-29T16:14:58.092-05:00  INFO 4692 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-11-29T16:14:58.143-05:00  INFO 4692 --- [           main] u.bibliotech_v2.integracion.CorsWebTest  : Starting CorsWebTest using Java 21.0.8 with PID 4692 (started by HP in D:\APRUEBAS\bibliotech-mio\backend)
+2026-11-29T16:14:58.143-05:00  INFO 4692 --- [           main] u.bibliotech_v2.integracion.CorsWebTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T16:14:58.768-05:00  INFO 4692 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-29T16:14:58.768-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-29T16:14:58.769-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-29T16:14:58.776-05:00  INFO 4692 --- [           main] u.bibliotech_v2.integracion.CorsWebTest  : Started CorsWebTest in 0.685 seconds (process running for 18.369)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.876 s -- in @WebMvcTest · CORS configurable por CORS_ALLOWED_ORIGINS
+[INFO] Running @WebMvcTest · /api/libros
+2026-11-29T16:14:58.923-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.LibroControllerWebTest]: LibroControllerWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:58.933-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.LibroControllerWebTest
+2026-11-29T16:14:58.934-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.LibroControllerWebTest]: LibroControllerWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:58.942-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.LibroControllerWebTest
+2026-11-29T16:14:58.947-05:00  INFO 4692 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-11-29T16:14:58.983-05:00  INFO 4692 --- [           main] u.b.integracion.LibroControllerWebTest   : Starting LibroControllerWebTest using Java 21.0.8 with PID 4692 (started by HP in D:\APRUEBAS\bibliotech-mio\backend)
+2026-11-29T16:14:58.983-05:00  INFO 4692 --- [           main] u.b.integracion.LibroControllerWebTest   : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T16:14:59.208-05:00  INFO 4692 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-29T16:14:59.208-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-29T16:14:59.210-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-29T16:14:59.217-05:00  INFO 4692 --- [           main] u.b.integracion.LibroControllerWebTest   : Started LibroControllerWebTest in 0.271 seconds (process running for 18.81)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.385 s -- in @WebMvcTest · /api/libros
+[INFO] Running @WebMvcTest · /api/prestamos y /api/estudiantes
+2026-11-29T16:14:59.310-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.PrestamoControllerWebTest]: PrestamoControllerWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:59.322-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.PrestamoControllerWebTest
+2026-11-29T16:14:59.323-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.PrestamoControllerWebTest]: PrestamoControllerWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:59.330-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.PrestamoControllerWebTest
+2026-11-29T16:14:59.335-05:00  INFO 4692 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-11-29T16:14:59.363-05:00  INFO 4692 --- [           main] u.b.i.PrestamoControllerWebTest          : Starting PrestamoControllerWebTest using Java 21.0.8 with PID 4692 (started by HP in D:\APRUEBAS\bibliotech-mio\backend)
+2026-11-29T16:14:59.363-05:00  INFO 4692 --- [           main] u.b.i.PrestamoControllerWebTest          : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T16:14:59.683-05:00  INFO 4692 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-29T16:14:59.684-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-29T16:14:59.685-05:00  INFO 4692 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-29T16:14:59.691-05:00  INFO 4692 --- [           main] u.b.i.PrestamoControllerWebTest          : Started PrestamoControllerWebTest in 0.357 seconds (process running for 19.284)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.570 s -- in @WebMvcTest · /api/prestamos y /api/estudiantes
+[INFO] Running @SpringBootTest · servicios con base de datos real (H2)
+2026-11-29T16:14:59.887-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.PrestamoServiceIntegrationTest]: PrestamoServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:59.889-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.PrestamoServiceIntegrationTest
+2026-11-29T16:14:59.891-05:00  INFO 4692 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [upeu.bibliotech_v2.integracion.PrestamoServiceIntegrationTest]: PrestamoServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T16:14:59.899-05:00  INFO 4692 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration upeu.bibliotech_v2.BibliotechV2Application for test class upeu.bibliotech_v2.integracion.PrestamoServiceIntegrationTest
+2026-11-29T16:14:59.906-05:00  INFO 4692 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-11-29T16:14:59.939-05:00  INFO 4692 --- [           main] u.b.i.PrestamoServiceIntegrationTest     : Starting PrestamoServiceIntegrationTest using Java 21.0.8 with PID 4692 (started by HP in D:\APRUEBAS\bibliotech-mio\backend)
+2026-11-29T16:14:59.939-05:00  INFO 4692 --- [           main] u.b.i.PrestamoServiceIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T16:15:00.107-05:00  INFO 4692 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T16:15:00.141-05:00  INFO 4692 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 3 JPA repository interfaces.
+2026-11-29T16:15:00.255-05:00  INFO 4692 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T16:15:00.325-05:00  INFO 4692 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T16:15:00.326-05:00  INFO 4692 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-29T16:15:00.327-05:00  INFO 4692 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:bibliotech user=SA
+2026-11-29T16:15:00.328-05:00  INFO 4692 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-29T16:15:00.328-05:00  INFO 4692 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:bibliotech]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: BIBLIOTECH/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T16:15:00.390-05:00  INFO 4692 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T16:15:00.411-05:00  INFO 4692 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T16:15:00.678-05:00  INFO 4692 --- [           main] u.b.i.PrestamoServiceIntegrationTest     : Started PrestamoServiceIntegrationTest in 0.773 seconds (process running for 20.271)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.989 s -- in @SpringBootTest · servicios con base de datos real (H2)
+[INFO] Running Mockito · LibroService y EstudianteService
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.493 s -- in Mockito · LibroService y EstudianteService
+[INFO] Running Mockito · PrestamoService
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in Mockito · PrestamoService
+[INFO] Running Camino básico · devolverLibro() · V(G)=3
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in Camino básico · devolverLibro() · V(G)=3
+[INFO] Running Camino básico · registrarPrestamo() · V(G)=6
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in Camino básico · registrarPrestamo() · V(G)=6
+[INFO] Running RN-02 · Registrar estudiante (JUnit, patrón AAA)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in RN-02 · Registrar estudiante (JUnit, patrón AAA)
+[INFO] Running RN-01 · Registrar libro (JUnit, patrón AAA)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in RN-01 · Registrar libro (JUnit, patrón AAA)
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 65, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ bibliotech_v2 ---
+[INFO] Building jar: D:\APRUEBAS\bibliotech-mio\backend\target\bibliotech_v2-1.0.1.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.8:repackage (repackage) @ bibliotech_v2 ---
+[INFO] Replacing main artifact D:\APRUEBAS\bibliotech-mio\backend\target\bibliotech_v2-1.0.1.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\APRUEBAS\bibliotech-mio\backend\target\bibliotech_v2-1.0.1.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (reporte) @ bibliotech_v2 ---
+[INFO] Loading execution data file D:\APRUEBAS\bibliotech-mio\backend\target\jacoco.exec
+[INFO] Analyzed bundle 'bibliotech_v2' with 15 classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:check (umbral) @ bibliotech_v2 ---
+[INFO] Loading execution data file D:\APRUEBAS\bibliotech-mio\backend\target\jacoco.exec
+[INFO] Analyzed bundle 'bibliotech_v2' with 15 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  54.627 s
+[INFO] Finished at: 2026-11-29T16:15:08-05:00
+[INFO] ------------------------------------------------------------------------

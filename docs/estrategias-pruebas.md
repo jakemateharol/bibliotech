@@ -36,7 +36,7 @@ y que el sistema completo funciona de extremo a extremo, con cobertura de códig
 ## 5. Cobertura (JaCoCo)
 
 `mvn verify` genera `backend/target/site/jacoco/index.html` y falla si las líneas o las ramas bajan del 80 %
-(`jacoco:check` en `pom.xml`). Resultado: **94,7 % de líneas y 97,8 % de ramas**.
+(`jacoco:check` en `pom.xml`). Resultado: **94,9 % de líneas y 98,3 % de ramas**.
 
 ## 6. Criterios de salida
 
@@ -50,7 +50,7 @@ y que el sistema completo funciona de extremo a extremo, con cobertura de códig
 
 | Suite | Resultado | Evidencia |
 |---|---|---|
-| `mvn verify` | 58/58 ✔ · JaCoCo 94,7 % / 97,8 % | `docs/evidencias/mvn-verify-salida.txt` |
-| `ng test` | 23/23 ✔ · líneas 97,7 % | `docs/evidencias/ng-test-salida.txt` |
-| Cypress | 6/6 ✔ | `docs/evidencias/cypress-salida.txt` |
-| Newman | 20 requests · 37/37 aserciones ✔ | `docs/evidencias/newman-salida.txt` |
+| `mvn verify` | 65/65 ✔ · JaCoCo 94,9 % / 98,3 % | `docs/evidencias/u1-mvn-verify.txt` · `.png` |
+| `ng test` | 23/23 ✔ · líneas 97,65 % | `docs/evidencias/u1-ng-test.txt` · `.png` |
+| Cypress | 6/6 ✔ | `docs/evidencias/u1-cypress.txt` · `.png` |
+| Newman | 20 requests · 37/37 aserciones ✔ | `docs/evidencias/u1-newman.txt` · `.png` |

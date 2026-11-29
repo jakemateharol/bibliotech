@@ -86,4 +86,34 @@ class ValidadorEstudianteTest {
         assertTrue(activo.estaActivo());
         assertFalse(suspendido.estaActivo());
     }
+
+    @Test
+    @DisplayName("Valor límite: DNI de 15 caracteres es válido; de 16 se rechaza con 400 (hallazgo JMeter: antes daba 500)")
+    void dniMasLargoQueLaColumnaSeRechaza() {
+        // Arrange
+        Estudiante limite = new Estudiante("123456789012345", "Ana Torres", null);
+        Estudiante largo = new Estudiante("1234567890123456", "Ana Torres", null);
+
+        // Act
+        ApiException error = assertThrows(ApiException.class, () -> ValidadorEstudiante.validar(largo));
+
+        // Assert
+        assertDoesNotThrow(() -> ValidadorEstudiante.validar(limite));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+        assertEquals("El DNI no puede tener más de 15 caracteres", error.getMessage());
+    }
+
+    @Test
+    @DisplayName("Un nombre de más de 255 caracteres se rechaza con 400")
+    void nombreMasLargoQueLaColumnaSeRechaza() {
+        // Arrange
+        Estudiante estudiante = new Estudiante("71234567", "x".repeat(256), null);
+
+        // Act
+        ApiException error = assertThrows(ApiException.class, () -> ValidadorEstudiante.validar(estudiante));
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+        assertEquals("El nombre no puede tener más de 255 caracteres", error.getMessage());
+    }
 }

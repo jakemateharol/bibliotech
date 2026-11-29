@@ -1,9 +1,3 @@
-It looks like this is your first time using Cypress: 16.4.0
-
-[33m❯[39m  Verifying Cypress can run D:\APRUEBAS\_qa_tmp\cypress-cache\16.4.0\Cypress
-[32m✔[39m  Verified Cypress!       D:\APRUEBAS\_qa_tmp\cypress-cache\16.4.0\Cypress
-
-Opening Cypress...
 
 
 ================================================================================
@@ -33,11 +27,11 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Flujo 1 · Registrar un libro (RN-01)
-    √ registra un libro y aparece en el catálogo como DISPONIBLE (2159ms)
-    √ muestra las validaciones si falta el ISBN o los ejemplares son negativos (726ms)
+    √ registra un libro y aparece en el catálogo como DISPONIBLE (7845ms)
+    √ muestra las validaciones si falta el ISBN o los ejemplares son negativos (760ms)
 
 
-  2 passing (3s)
+  2 passing (9s)
 
 
   (Results)
@@ -50,7 +44,7 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     2 seconds                                                                        │
+  │ Duration:     8 seconds                                                                        │
   │ Spec Ran:     01-registrar-libro.cy.ts                                                         │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
@@ -61,8 +55,8 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Flujo 2 · Registrar un estudiante (RN-02)
-    √ registra un estudiante ACTIVO y queda disponible para prestar (1136ms)
-    √ rechaza un DNI repetido con el mensaje del backend (529ms)
+    √ registra un estudiante ACTIVO y queda disponible para prestar (1146ms)
+    √ rechaza un DNI repetido con el mensaje del backend (561ms)
 
 
   2 passing (2s)
@@ -89,8 +83,8 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Flujo 3 · Prestar y devolver un libro (RN-03 / RN-04)
-    √ al prestar baja un ejemplar y al devolver se restituye (1328ms)
-    √ rechaza el préstamo de un libro sin ejemplares (565ms)
+    √ al prestar baja un ejemplar y al devolver se restituye (1497ms)
+    √ rechaza el préstamo de un libro sin ejemplares (650ms)
 
 
   2 passing (2s)
@@ -106,7 +100,7 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     1 second                                                                         │
+  │ Duration:     2 seconds                                                                        │
   │ Spec Ran:     03-prestar-devolver.cy.ts                                                        │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
@@ -118,12 +112,11 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
        Spec                                              Tests  Passing  Failing  Pending  Skipped  
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ ✔  01-registrar-libro.cy.ts                 00:02        2        2        -        -        - │
+  │ ✔  01-registrar-libro.cy.ts                 00:08        2        2        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
   │ ✔  02-registrar-estudiante.cy.ts            00:01        2        2        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  03-prestar-devolver.cy.ts                00:01        2        2        -        -        - │
+  │ ✔  03-prestar-devolver.cy.ts                00:02        2        2        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        00:06        6        6        -        -        -  
+    ✔  All specs passed!                        00:12        6        6        -        -        -  
 
-EXIT=0

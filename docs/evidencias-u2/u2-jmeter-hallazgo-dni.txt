@@ -1,0 +1,20 @@
+Hallazgo H5 · primera ejecución de JMeter (escenario nominal, 29/11/2026 16:07, backend local con H2)
+Plan original: "dni":"${__UUID()}" (36 caracteres); columna estudiantes.dni VARCHAR(15)
+
+$ jmeter -n -t performance/bibliotech-carga.jmx -l performance/resultados/nominal.jtl -e -o performance/resultados/nominal
+summary =   3001 in 00:00:11 =  278.8/s Avg:    25 Min:     1 Max:  1080 Err:  2000 (66.64%)
+
+Errores por petición (nominal.jtl):
+1000 GET /api/libros                    200  OK
+1000 POST /api/estudiantes (datos)      500  FALLO
+1000 POST /api/prestamos                400  FALLO (sin estudianteId: el estudiante no se creó)
+   1 POST /api/libros (stock 100000)    201  OK
+
+Log del backend (backend-run.log):
+Value too long for column "DNI CHARACTER VARYING(15)": "'7a0e6947-eee8-406f-ab67-052d823381c9' (36)"; SQL statement:
+Value too long for column "DNI CHARACTER VARYING(15)": "'3694c9e5-68c0-48b8-a90d-50cfe6566583' (36)"; SQL statement:
+Value too long for column "DNI CHARACTER VARYING(15)": "'324def36-1a13-4fa0-b622-e25d410f0a25' (36)"; SQL statement:
+
+Corrección: ValidadorEstudiante/ValidadorLibro devuelven 400 si se supera el largo de columna;
+el plan genera "dni":"J${__time(HHmmss,)}${__counter(FALSE,)}" (<= 15 caracteres).
+Segunda ejecución: ver u2-jmeter-nominal.txt y u2-jmeter-estres.txt (0,00 % de errores).
