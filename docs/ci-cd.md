@@ -115,6 +115,13 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 4. Copia los Deploy Hooks a los secretos `RENDER_DEPLOY_HOOK_*`.
 5. Desde entonces, cada merge en `main` despliega la versión exacta (`imgURL=...:1.0.0`) y comprueba `https://<app>/api/libros`.
 
+Variables de entorno del backend en Render (además de las `DB_*` que genera la base):
+
+| Variable | Valor | Por qué |
+|---|---|---|
+| `SPRING_PROFILES_ACTIVE` | `prod` | Perfil sin valores por defecto |
+| `CORS_ALLOWED_ORIGINS` | `https://bibliotech-frontend-o8zi.onrender.com` | Orígenes permitidos por CORS (separados por coma). Sin ella el perfil `prod` no arranca; con un valor incorrecto el navegador recibe `403 Invalid CORS request` en los POST. En dev el valor por defecto es `http://localhost:4200`. |
+
 URLs reales asignadas por Render:
 
 | Servicio | URL HTTPS |
