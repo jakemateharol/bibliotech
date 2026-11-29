@@ -1,0 +1,382 @@
+ Image postgres:17 Pulling 
+ Image postgres:17 Pulled 
+ Image ghcr.io/jakemateharol/bibliotech-frontend:1.0.2 Building 
+ Image ghcr.io/jakemateharol/bibliotech-backend:1.0.2 Building 
+#1 reading from stdin 1.06kB 0.0s done
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 660B done
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 897B 0.1s done
+#3 DONE 1.9s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 DONE 2.0s
+
+#4 [backend] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 3.8s
+
+#5 [backend] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.4s done
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.4s done
+#5 DONE 7.3s
+
+#5 [frontend] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 DONE 8.0s
+
+#6 [frontend internal] load metadata for docker.io/library/node:24-alpine
+#6 DONE 5.8s
+
+#7 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#7 DONE 5.9s
+
+#8 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jdk
+#8 DONE 6.0s
+
+#9 [frontend internal] load metadata for docker.io/library/nginx:1.29-alpine
+#9 DONE 6.1s
+
+#10 [frontend internal] load .dockerignore
+#10 transferring context:
+#10 transferring context: 88B done
+
+#11 [backend internal] load .dockerignore
+#11 transferring context: 69B done
+#11 DONE 1.2s
+
+#10 [frontend internal] load .dockerignore
+#10 DONE 1.3s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#13 [frontend internal] load build context
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#12 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#14 [backend internal] load build context
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#15 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#12 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 1.3s done
+#12 DONE 1.4s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#15 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734 1.4s done
+#15 DONE 1.6s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#13 [frontend internal] load build context
+#13 transferring context: 826.04kB 2.8s done
+
+#14 [backend internal] load build context
+#14 transferring context: 95.72kB 0.1s done
+#14 DONE 5.3s
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#16 resolve docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d 1.3s done
+
+#13 [frontend internal] load build context
+#13 DONE 5.8s
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 resolve docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de 1.3s done
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#12 DONE 10.5s
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#16 DONE 14.3s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#15 DONE 17.1s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 18.6s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#12 DONE 56.8s
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#12 DONE 59.2s
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#12 [frontend build 1/6] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#12 DONE 59.6s
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#18 [frontend build 2/6] WORKDIR /app
+#18 DONE 3.2s
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#19 [frontend build 3/6] COPY package*.json ./
+#19 DONE 1.4s
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#20 [frontend build 4/6] RUN npm ci --no-audit --no-fund
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#16 DONE 111.7s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 117.3s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 119.6s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 122.2s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 124.7s
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 135.5s
+
+#17 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#17 DONE 139.7s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#21 [frontend stage-1 2/3] COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#16 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#16 DONE 146.8s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#21 [frontend stage-1 2/3] COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+#21 DONE 10.9s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#22 [backend stage-1 2/4] WORKDIR /app
+#22 DONE 2.0s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#23 [backend stage-1 3/4] RUN groupadd --system app && useradd --system --gid app app
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#23 [backend stage-1 3/4] RUN groupadd --system app && useradd --system --gid app app
+#23 DONE 11.3s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#20 [frontend build 4/6] RUN npm ci --no-audit --no-fund
+#20 DONE 106.4s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+
+#24 [frontend build 5/6] COPY . .
+#24 DONE 3.0s
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#15 DONE 179.2s
+
+#25 [frontend build 6/6] RUN npx ng build --configuration production
+
+#15 [backend build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#15 DONE 190.7s
+
+#25 [frontend build 6/6] RUN npx ng build --configuration production
+
+#26 [backend build 2/7] WORKDIR /app
+#26 DONE 7.6s
+
+#25 [frontend build 6/6] RUN npx ng build --configuration production
+
+#27 [backend build 3/7] COPY .mvn/ .mvn/
+
+#25 [frontend build 6/6] RUN npx ng build --configuration production
+
+#27 [backend build 3/7] COPY .mvn/ .mvn/
+#27 DONE 5.6s
+
+#25 [frontend build 6/6] RUN npx ng build --configuration production
+#25 DONE 34.2s
+
+#28 [backend build 4/7] COPY mvnw pom.xml ./
+#28 DONE 5.3s
+
+#29 [frontend stage-1 3/3] COPY --from=build /app/dist/bibliotech-v2fe/browser/ /usr/share/nginx/html/
+#29 DONE 2.8s
+
+#30 [backend build 5/7] RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+
+#31 [frontend] exporting to image
+#31 exporting layers
+#31 exporting layers 8.9s done
+#31 exporting manifest sha256:03318f69f3cb6944ac2eca88131bede80520269a1867130f6ef7454ebbea85bd
+#31 exporting manifest sha256:03318f69f3cb6944ac2eca88131bede80520269a1867130f6ef7454ebbea85bd 0.9s done
+#31 exporting config sha256:7cf896eaa835901be95797c5868e338f12bd604bad9e485517edae319fb783e4
+#31 exporting config sha256:7cf896eaa835901be95797c5868e338f12bd604bad9e485517edae319fb783e4 1.0s done
+#31 exporting attestation manifest sha256:e26119bfddb3d5aecd6688229e2a4170e6b1783969cb43b432c1bf6868fa9f7a
+#31 exporting attestation manifest sha256:e26119bfddb3d5aecd6688229e2a4170e6b1783969cb43b432c1bf6868fa9f7a 1.7s done
+#31 exporting manifest list sha256:a9a103f87c450c62ae54d060888b737ec6f0d05fada6e31f1db2bb44cb70fcfd
+#31 exporting manifest list sha256:a9a103f87c450c62ae54d060888b737ec6f0d05fada6e31f1db2bb44cb70fcfd 0.9s done
+#31 naming to ghcr.io/jakemateharol/bibliotech-frontend:1.0.2
+#31 naming to ghcr.io/jakemateharol/bibliotech-frontend:1.0.2 0.2s done
+#31 unpacking to ghcr.io/jakemateharol/bibliotech-frontend:1.0.2
+#31 unpacking to ghcr.io/jakemateharol/bibliotech-frontend:1.0.2 1.0s done
+#31 DONE 17.8s
+
+#30 [backend build 5/7] RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+
+#32 [frontend] resolving provenance for metadata file
+
+#30 [backend build 5/7] RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+#30 DONE 275.0s
+
+#33 [backend build 6/7] COPY src/ src/
+#33 DONE 4.0s
+
+#34 [backend build 7/7] RUN ./mvnw -B -q -DskipTests package && cp target/bibliotech_v2-*.jar app.jar
+#34 DONE 10.2s
+
+#35 [backend stage-1 4/4] COPY --from=build /app/app.jar app.jar
+#35 DONE 2.8s
+
+#36 [backend] exporting to image
+#36 exporting layers
+#36 exporting layers 11.2s done
+#36 exporting manifest sha256:ac27c86a26175b8bc828ab1f58500cab5926729970f272e9d6ad62854f5424fe
+#36 exporting manifest sha256:ac27c86a26175b8bc828ab1f58500cab5926729970f272e9d6ad62854f5424fe 0.4s done
+#36 exporting config sha256:5fbb316c1798a53d8ec11521e23cfd2951ca96ace641f0333110f69ff88654fb
+#36 exporting config sha256:5fbb316c1798a53d8ec11521e23cfd2951ca96ace641f0333110f69ff88654fb 0.4s done
+#36 exporting attestation manifest sha256:b002ddda3f290bac2b913710b52fdd3ecae2aae726aef6ea8568912d87831536
+#36 exporting attestation manifest sha256:b002ddda3f290bac2b913710b52fdd3ecae2aae726aef6ea8568912d87831536 0.7s done
+#36 exporting manifest list sha256:a2c6ad7e8218e1d439040a2500b186ecc14c68a88c38333ea2f28d088bda60a8
+#36 exporting manifest list sha256:a2c6ad7e8218e1d439040a2500b186ecc14c68a88c38333ea2f28d088bda60a8 0.3s done
+#36 naming to ghcr.io/jakemateharol/bibliotech-backend:1.0.2
+#36 naming to ghcr.io/jakemateharol/bibliotech-backend:1.0.2 0.0s done
+#36 unpacking to ghcr.io/jakemateharol/bibliotech-backend:1.0.2
+#36 unpacking to ghcr.io/jakemateharol/bibliotech-backend:1.0.2 1.9s done
+#36 DONE 15.5s
+
+#37 [backend] resolving provenance for metadata file
+ Image ghcr.io/jakemateharol/bibliotech-backend:1.0.2 Built 
+ Image ghcr.io/jakemateharol/bibliotech-frontend:1.0.2 Built 
+ Network bibliotech-mio_default Creating 
+ Network bibliotech-mio_default Created 
+ Volume bibliotech-mio_postgres_data Creating 
+ Volume bibliotech-mio_postgres_data Created 
+ Container bibliotech-mio-db-1 Creating 
+ Container bibliotech-mio-db-1 Created 
+ Container bibliotech-mio-backend-1 Creating 
+ Container bibliotech-mio-backend-1 Created 
+ Container bibliotech-mio-frontend-1 Creating 
+ Container bibliotech-mio-frontend-1 Created 
+ Container bibliotech-mio-db-1 Starting 
+ Container bibliotech-mio-db-1 Started 
+ Container bibliotech-mio-db-1 Waiting 
+ Container bibliotech-mio-db-1 Healthy 
+ Container bibliotech-mio-backend-1 Starting 
+ Container bibliotech-mio-backend-1 Started 
+ Container bibliotech-mio-frontend-1 Starting 
+ Container bibliotech-mio-frontend-1 Started 
