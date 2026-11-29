@@ -36,6 +36,6 @@ services:
     image:
       url: ghcr.io/jakemateharol/bibliotech-frontend:1.0.0
     envVars:
-      # Cambia por la URL HTTPS que Render asigne al backend.
+      # URL HTTPS real asignada por Render al backend.
       - key: BACKEND_URL
-        value: https://bibliotech-backend.onrender.com
+        value: https://bibliotech-backend-jwrg.onrender.com
