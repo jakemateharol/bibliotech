@@ -1,0 +1,20 @@
+Application bundle generation complete. [18.226 seconds] - 2026-11-29T20:48:09.869Z
+
+
+ RUN  v5.1.2 D:/APRUEBAS/bibliotech-mio/frontend
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  23 passed (23)
+   Start at  15:48:26
+   Duration  32.75s (environment 60%, setup 32%, transform 3%, worker 3%, tests 1%, import 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 97.15% ( 342/352 )
+Branches     : 95.23% ( 80/84 )
+Functions    : 81.08% ( 30/37 )
+Lines        : 97.65% ( 208/213 )
+================================================================================

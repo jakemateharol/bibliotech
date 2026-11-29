@@ -13,7 +13,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/jakemateharol/bibliotech-backend:1.0.1
+      url: ghcr.io/jakemateharol/bibliotech-backend:1.0.2
     healthCheckPath: /api/libros
     envVars:
       - key: SPRING_PROFILES_ACTIVE
@@ -37,7 +37,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/jakemateharol/bibliotech-frontend:1.0.1
+      url: ghcr.io/jakemateharol/bibliotech-frontend:1.0.2
     envVars:
       # URL HTTPS real asignada por Render al backend.
       - key: BACKEND_URL

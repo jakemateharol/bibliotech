@@ -3,7 +3,7 @@
 Sistema de préstamos de biblioteca: **Spring Boot 4 (Java 21) + PostgreSQL 17 + Angular 22**.
 Incluye la estrategia de pruebas (Unidad 1) y el pipeline CI/CD con despliegue en contenedores (Unidad 2).
 
-> Autor: _(completar)_ · Proyecto individual · Curso: Pruebas y Despliegue de Software
+> Autor: Harol Atoccsa · Proyecto individual · Universidad Peruana Unión, E.P. Ingeniería de Sistemas · Curso: Pruebas y Despliegue del Software
 
 ## Estructura
 
@@ -56,8 +56,8 @@ cd frontend && npm ci && npm start        # proxy /api → localhost:8080
 
 | Comando (carpeta) | Qué ejecuta | Resultado |
 |---|---|---|
-| `./mvnw test` (backend) | 61 pruebas: unitarias AAA, camino básico, Mockito, `@WebMvcTest` (incluye CORS), `@SpringBootTest` (H2, no necesita PostgreSQL) | 61 ✔ |
-| `./mvnw verify` (backend) | Lo anterior + reporte y umbral JaCoCo ≥ 80 % | líneas 94,7 % · ramas 97,8 % |
+| `./mvnw test` (backend) | 65 pruebas: unitarias AAA, camino básico, Mockito, `@WebMvcTest` (incluye CORS), `@SpringBootTest` (H2, no necesita PostgreSQL) | 65 ✔ |
+| `./mvnw verify` (backend) | Lo anterior + reporte y umbral JaCoCo ≥ 80 % | líneas 94,9 % · ramas 98,3 % |
 | `npx ng test --watch=false --coverage` (frontend) | 23 pruebas Angular (TestBed + HttpTestingController) con cobertura | 23 ✔ · líneas 97,65 % |
 | `npx cypress run` (e2e, app levantada) | 3 flujos E2E | 6 ✔ |
 | `npx newman run postman/coleccion.json -e postman/entorno.json` (raíz, backend levantado) | 20 requests | 37 aserciones ✔ |
@@ -76,7 +76,7 @@ Salidas guardadas en `docs/evidencias/`.
 | Workflow | Disparador | Jobs |
 |---|---|---|
 | `ci.yml` | push a `main`, `develop`, `feature/**` y PR a `develop`/`main` | backend (`mvn verify` + JaCoCo) · frontend (lint, `ng test`, build) · SonarCloud (PR y main) · OWASP Dependency-Check + `npm audit` · caché de Maven y npm |
-| `cd.yml` | push a `main` o etiqueta `vX.Y.Z` | imágenes `ghcr.io/<usuario>/bibliotech-{backend,frontend}:<VERSION>` (hoy 1.0.1) y `latest` · etiqueta `v<VERSION>` · despliegue en Render (HTTPS) · prueba de humo |
+| `cd.yml` | push a `main` o etiqueta `vX.Y.Z` | imágenes `ghcr.io/<usuario>/bibliotech-{backend,frontend}:<VERSION>` (hoy 1.0.2) y `latest` · etiqueta `v<VERSION>` · despliegue en Render (HTTPS) · prueba de humo |
 
 Ramas: `main` (producción) ← `develop` (integración) ← `feature/*`. Configuración de GitHub, SonarCloud y Render: [docs/ci-cd.md](docs/ci-cd.md).
 Sin contraseñas en el repositorio: `.env` local (ignorado por git), GitHub Secrets y variables de Render.
