@@ -124,10 +124,9 @@ jobs:
       - name: Análisis y quality gate
         if: env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@v5
+        # Organización harol-bibliotech y clave harol-bibliotech_bibliotech: ver sonar-project.properties.
         with:
           args: >
-            -Dsonar.organization=${{ github.repository_owner }}
-            -Dsonar.projectKey=${{ github.repository_owner }}_${{ github.event.repository.name }}
             -Dsonar.qualitygate.wait=true
 
   dependencias:
@@ -153,17 +152,20 @@ jobs:
           key: nvd-${{ runner.os }}-${{ github.run_id }}
           restore-keys: nvd-${{ runner.os }}-
 
+      # Sin la clave el escaneo se omite (con aviso) para no romper el CI: la NVD limita
+      # las descargas anónimas y el análisis tardaría o fallaría. Solicítala gratis en nvd.nist.gov.
       - name: Aviso si falta la clave NVD
         if: env.NVD_API_KEY == ''
-        run: echo "::warning::Sin NVD_API_KEY la descarga de la base NVD es muy lenta. Solicítala gratis en nvd.nist.gov"
+        run: echo "::warning::OWASP Dependency-Check omitido. Configura el secreto NVD_API_KEY para ejecutarlo."
 
       # Falla si alguna dependencia tiene una vulnerabilidad con CVSS >= 7 (ver pom.xml).
       - name: OWASP Dependency-Check
+        if: env.NVD_API_KEY != ''
         working-directory: backend
         run: mvn -B org.owasp:dependency-check-maven:check
 
       - name: Publicar reporte OWASP
-        if: always()
+        if: always() && env.NVD_API_KEY != ''
         uses: actions/upload-artifact@v4
         with:
           name: owasp-dependency-check
