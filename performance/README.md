@@ -22,7 +22,7 @@ jmeter -n -t performance/bibliotech-carga.jmx -JUSUARIOS=200 -JRAMPA=20 \
        -l performance/resultados/estres.jtl -e -o performance/resultados/estres
 
 # Contra el despliegue HTTPS
-jmeter -n -t performance/bibliotech-carga.jmx -JPROTOCOL=https -JHOST=<tu-app>.onrender.com -JPORT=443 \
+jmeter -n -t performance/bibliotech-carga.jmx -JPROTOCOL=https -JHOST=bibliotech-frontend-o8zi.onrender.com -JPORT=443 \
        -JUSUARIOS=10 -l performance/resultados/nube.jtl
 ```
 
