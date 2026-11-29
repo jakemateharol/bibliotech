@@ -1,29 +1,14 @@
-== SonarCloud · harol-bibliotech_bibliotech · pullRequest=28 · 2026-11-29T21:13Z
-GET https://sonarcloud.io/api/qualitygates/project_status?projectKey=harol-bibliotech_bibliotech&pullRequest=28
-Quality gate: OK
-  new_reliability_rating: 1 (umbral GT 1) OK
-  new_security_rating: 1 (umbral GT 1) OK
-  new_maintainability_rating: 1 (umbral GT 1) OK
-  new_security_hotspots_reviewed: 100.0 (umbral LT 100) OK
-  coverage: 94.7
-  bugs: 0
-  duplicated_lines_density: 0.0
-  code_smells: 0
-  vulnerabilities: 0
-  security_hotspots: 0
-
-== SonarCloud · harol-bibliotech_bibliotech · branch=main · 2026-11-29T21:13Z
+== SonarCloud · harol-bibliotech_bibliotech · branch=main · 2026-11-29T22:10Z
 GET https://sonarcloud.io/api/qualitygates/project_status?projectKey=harol-bibliotech_bibliotech&branch=main
 Quality gate: OK
   new_reliability_rating: 1 (umbral GT 1) OK
   new_security_rating: 1 (umbral GT 1) OK
   new_maintainability_rating: 1 (umbral GT 1) OK
   new_security_hotspots_reviewed: 100.0 (umbral LT 100) OK
-  coverage: 94.7
+  coverage: 95.0
   bugs: 0
   duplicated_lines_density: 0.0
   code_smells: 0
-  ncloc: 1005
+  ncloc: 1023
   vulnerabilities: 0
   security_hotspots: 0
-

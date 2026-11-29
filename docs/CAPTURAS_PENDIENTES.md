@@ -10,7 +10,7 @@ Estado al 29/11/2026: release `1.0.0` en `main`, CD en verde y la app desplegada
 40 `u1-pantalla-prestamos` (en `docs/evidencias/`, cada consola con su `.txt`) y 47-48 `u2-jmeter-nominal` / `u2-jmeter-estres`
 (en `docs/evidencias-u2/`, con `.txt` y `u2-jmeter-hallazgo-dni.txt`). SonarCloud también como texto (`u2-sonarcloud.txt`).
 Después se añadieron: las capturas de `docs/evidencias_bibliotech.docx` (camino básico, PR, ruleset, CI, CD, GHCR, etiqueta, HTTPS),
-`u2-https-prestamos` y `u2-sonarcloud-gate` (de `docs/capturas_finales.docx`; la de SonarCloud es el PR #24) y N° 43-45
+`u2-https-prestamos` (de `docs/capturas_finales.docx`), `u2-sonarcloud-main` (rama main, Passed, 95,0 %) y N° 43-45
 `u2-compose-up.txt`, `u2-compose-ps` y `u2-compose-app` (Docker local con las imágenes 1.0.2). Todas están insertadas en los informes.
 
 Para insertar las demás en los informes: guárdalas con el nombre de la columna *Archivo* y pide regenerar los PDF.
@@ -55,7 +55,7 @@ Para insertar las demás en los informes: guárdalas con el nombre de la columna
 | 13 | U2 | CI (corrección 1) | Commit `9e886fc` (actualiza `@angular/*` a 22.3.0 y `zod` a 4.6.7) y run en verde | https://github.com/jakemateharol/bibliotech/commit/9e886fc y https://github.com/jakemateharol/bibliotech/actions/runs/46282810491 | `docs/evidencias-u2/u2-ci-corregido-pr5.png` |
 | 14 | U2 | CI (falla 2) | CI fallido del PR #7 (rama `feature/documentacion`): job Seguridad, `NvdApiException 524` | https://github.com/jakemateharol/bibliotech/actions/runs/46283266592/job/141410036313 | `docs/evidencias-u2/u2-ci-fallido-pr7.png` |
 | 15 | U2 | CI (corrección 2) | Commit `7a42bda` (merge de `develop`) y run en verde | https://github.com/jakemateharol/bibliotech/commit/7a42bda y https://github.com/jakemateharol/bibliotech/actions/runs/46284115030 | `docs/evidencias-u2/u2-ci-corregido-pr7.png` |
-| 16 | U2 | Análisis estático | SonarCloud: quality gate **Passed**, cobertura 94,7 %, 0 bugs, 0 vulnerabilidades, 0 code smells | https://sonarcloud.io/summary/new_code?id=harol-bibliotech_bibliotech&pullRequest=24 (o la de `branch=main`) | `docs/evidencias-u2/u2-sonarcloud-gate.png` |
+| 16 | U2 | Análisis estático | SonarCloud: quality gate **Passed**, cobertura 95,0 %, 0 bugs, 0 vulnerabilidades, 0 code smells | https://sonarcloud.io/summary/new_code?id=harol-bibliotech_bibliotech&pullRequest=24 (o la de `branch=main`) | `docs/evidencias-u2/u2-sonarcloud-main.png` |
 | 17 | U2 | Entrega (perfiles) | `application-dev.properties` y `application-prod.properties` (con `${DB_PASSWORD}`, sin contraseñas) | https://github.com/jakemateharol/bibliotech/tree/main/backend/src/main/resources | `docs/evidencias-u2/u2-perfiles.png` |
 | 18 | U2 | Entrega | CD fallido: "Desplegar en Render" sin secretos (Versión, imágenes y etiqueta en verde) | https://github.com/jakemateharol/bibliotech/actions/runs/46289171963 | `docs/evidencias-u2/u2-cd-fallido.png` |
 | 19 | U2 | Entrega | CD en verde: Versión, Imagen backend, Imagen frontend, Etiqueta v1.0.0 y Desplegar en Render | https://github.com/jakemateharol/bibliotech/actions/runs/46297926377 | `docs/evidencias-u2/u2-cd-run.png` |
