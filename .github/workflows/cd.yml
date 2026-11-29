@@ -1,7 +1,7 @@
 name: CD
 
 # Entrega continua: al integrar en main (o al publicar una etiqueta vX.Y.Z)
-# 1) publica las imágenes en GitHub Container Registry con la versión del archivo VERSION (1.0.0)
+# 1) publica las imágenes en GitHub Container Registry con la versión del archivo VERSION (p. ej. 1.0.1)
 # 2) crea la etiqueta git vX.Y.Z  3) despliega en Render (HTTPS)  4) prueba de humo sobre la URL pública.
 on:
   push:

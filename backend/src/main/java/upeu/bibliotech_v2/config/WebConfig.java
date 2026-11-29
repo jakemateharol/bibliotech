@@ -10,7 +10,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     private final String[] origenesPermitidos;
 
-    public WebConfig(@Value("${app.cors.origenes:http://localhost:4200}") String[] origenesPermitidos) {
+    public WebConfig(@Value("${app.cors.origenes}") String[] origenesPermitidos) {
         this.origenesPermitidos = origenesPermitidos;
     }
 

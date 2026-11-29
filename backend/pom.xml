@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>upeu</groupId>
 	<artifactId>bibliotech_v2</artifactId>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<name>bibliotech_v2</name>
 	<description>BiblioTech V2 - backend Spring Boot</description>
 

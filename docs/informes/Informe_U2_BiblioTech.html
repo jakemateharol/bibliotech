@@ -111,7 +111,7 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
   <tr><td>SonarCloud</td><td>Organización <code>harol-bibliotech</code>, proyecto <code>harol-bibliotech_bibliotech</code>: descarga reportes de cobertura → análisis → <code>sonar.qualitygate.wait=true</code> (en PR y en main)</td><td>Quality gate no aprobado</td></tr>
   <tr><td>Seguridad</td><td><b>OWASP Dependency-Check</b> (<code>mvn org.owasp:dependency-check-maven:check</code>, base NVD en caché; se omite con aviso si falta <code>NVD_API_KEY</code>) + <code>npm audit</code></td><td>Vulnerabilidad con CVSS ≥ 7 o severidad <i>high</i></td></tr>
 </table>
-<p>Resultados locales de los mismos comandos: <span class="ok">backend 58/58 ✔, JaCoCo 94,7 % líneas / 97,8 % ramas; frontend 23/23 ✔, lint sin errores, build correcto.</span></p>
+<p>Resultados locales de los mismos comandos: <span class="ok">backend 61/61 ✔, JaCoCo 94,7 % líneas / 97,8 % ramas; frontend 23/23 ✔, lint sin errores, build correcto.</span></p>
 <table>
   <tr><th>Ejecución</th><th>Run</th><th>Causa</th><th>Corrección</th></tr>
   <tr><td>Fallida (PR #5)</td><td><code>46281307650</code></td><td>Job Seguridad: <code>npm audit</code> encontró 2 vulnerabilidades altas (<code>@angular/router</code> ≤ 22.2.0 y <code>zod</code> &lt; 4.6.6)</td><td>Commit <code>9e886fc</code>: <code>@angular/*</code> 22.3.0 y <code>zod</code> 4.6.7 → run <code>46282810491</code> en verde</td></tr>
@@ -207,7 +207,7 @@ y el CI volvió a verde, con <code>npm audit</code> en 0 vulnerabilidades.</p>
 
 <h2>11. Conclusiones</h2>
 <ul>
-  <li>El pipeline automatiza compilación, 81 pruebas (58 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad (OWASP) en cada cambio.</li>
+  <li>El pipeline automatiza compilación, 84 pruebas (61 backend + 23 frontend), cobertura, calidad (SonarCloud) y seguridad (OWASP) en cada cambio.</li>
   <li>Las imágenes multi-stage separan compilación y ejecución: la imagen final no contiene JDK, Maven ni Node, y corre sin privilegios.</li>
   <li>La versión 1.0.0 se publica y despliega de forma reproducible: la misma imagen probada es la que se ejecuta en producción por HTTPS.</li>
   <li>Las credenciales nunca se escriben en el repositorio: viven en <code>.env</code> local, GitHub Secrets y las variables de Render.</li>
