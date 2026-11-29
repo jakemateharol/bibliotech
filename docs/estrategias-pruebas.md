@@ -12,7 +12,7 @@ y que el sistema completo funciona de extremo a extremo, con cobertura de códig
 | Unitarias (AAA) | JUnit 5 | `backend/src/test/java/.../unitarias/ValidadorLibroTest`, `ValidadorEstudianteTest` | 15 | RN-01 y RN-02: campos obligatorios, valores límite de ejemplares (-1, 0) |
 | Caja blanca: camino básico | JUnit 5 + Mockito | `unitarias/CaminoBasicoRegistrarPrestamoTest`, `CaminoBasicoDevolverLibroTest` | 6 + 3 | Un caso por camino independiente (V(G)=6 y V(G)=3), ver [camino-basico.md](camino-basico.md) |
 | Servicio con dobles | Mockito (`@Mock`, `@InjectMocks`, `verify(save)`, `verify(never())`, `ArgumentCaptor`) | `mockito/PrestamoServiceMockitoTest`, `CatalogoServiceMockitoTest` | 7 + 7 | Que se guarde solo cuando la regla lo permite |
-| Capa web | `@WebMvcTest` + MockMvc | `integracion/LibroControllerWebTest`, `PrestamoControllerWebTest` | 6 + 7 | Códigos 200, 201, 400, 404, 409 y cuerpo de error |
+| Capa web | `@WebMvcTest` + MockMvc | `integracion/LibroControllerWebTest`, `PrestamoControllerWebTest` | 6 + 9 | Códigos 200, 201, 400, 404, 409 y cuerpo de error |
 | Integración | `@SpringBootTest` + H2 | `integracion/PrestamoServiceIntegrationTest`, `BibliotechApiIntegrationTest` | 3 + 2 | Servicios, JPA y API reales con datos controlados (se limpian en `@BeforeEach`) |
 | Frontend | Angular TestBed + HttpTestingController (Vitest) | `frontend/src/app/**/*.spec.ts` | 23 | Servicios HTTP, validaciones de formularios, mensajes de éxito y error |
 | E2E | Cypress | `e2e/cypress/e2e/` | 3 flujos / 6 pruebas | Registrar libro, registrar estudiante, prestar y devolver |
@@ -36,7 +36,7 @@ y que el sistema completo funciona de extremo a extremo, con cobertura de códig
 ## 5. Cobertura (JaCoCo)
 
 `mvn verify` genera `backend/target/site/jacoco/index.html` y falla si las líneas o las ramas bajan del 80 %
-(`jacoco:check` en `pom.xml`). Resultado: **94,7 % de líneas y 95,7 % de ramas**.
+(`jacoco:check` en `pom.xml`). Resultado: **94,7 % de líneas y 97,8 % de ramas**.
 
 ## 6. Criterios de salida
 
@@ -50,7 +50,7 @@ y que el sistema completo funciona de extremo a extremo, con cobertura de códig
 
 | Suite | Resultado | Evidencia |
 |---|---|---|
-| `mvn verify` | 56/56 ✔ · JaCoCo 94,7 % / 95,7 % | `docs/evidencias/mvn-verify-salida.txt` |
+| `mvn verify` | 58/58 ✔ · JaCoCo 94,7 % / 97,8 % | `docs/evidencias/mvn-verify-salida.txt` |
 | `ng test` | 23/23 ✔ · líneas 97,7 % | `docs/evidencias/ng-test-salida.txt` |
 | Cypress | 6/6 ✔ | `docs/evidencias/cypress-salida.txt` |
 | Newman | 20 requests · 37/37 aserciones ✔ | `docs/evidencias/newman-salida.txt` |

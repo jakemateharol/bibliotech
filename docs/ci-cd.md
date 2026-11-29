@@ -1,11 +1,35 @@
 # Pipeline CI/CD · BiblioTech
 
+## 0. Diagrama del pipeline
+
+```mermaid
+flowchart LR
+    A[Commit<br/>Git · feature/*] --> B[Pull request<br/>GitHub · autorrevisión]
+    subgraph CI [ci.yml · GitHub Actions]
+        C[Backend<br/>Maven · JUnit 5 · Mockito · H2 · JaCoCo ≥ 80 %]
+        D[Frontend<br/>npm · ESLint · Vitest · ng build]
+        E[SonarCloud<br/>quality gate]
+        F[Seguridad<br/>OWASP Dependency-Check · npm audit]
+    end
+    B --> C & D & F
+    C & D --> E
+    E & F --> G[Merge en develop]
+    G --> H[PR de release a main<br/>ruleset: PR + 4 checks]
+    subgraph CD [cd.yml · GitHub Actions]
+        I[Docker Buildx<br/>Dockerfiles multi-stage]
+        J[GHCR<br/>:1.0.0 · :latest · tag v1.0.0]
+        K[Render<br/>Deploy Hook imgURL · health check]
+        L[Prueba de humo<br/>curl https://…/api/libros = 200]
+    end
+    H --> I --> J --> K --> L
+```
+
 ## 1. Ramas
 
 | Rama | Uso | Reglas |
 |---|---|---|
-| `main` | Producción: cada integración publica la versión y despliega | Solo por PR desde `develop`; CI en verde; 1 aprobación |
-| `develop` | Integración | Solo por PR desde `feature/*`; CI en verde |
+| `main` | Producción: cada integración publica la versión y despliega | Ruleset `Proteger main`: solo por PR, los 4 checks del CI en verde, 0 aprobaciones (proyecto individual), sin force-push ni borrado |
+| `develop` | Integración | Por convención (sin regla): solo por PR desde `feature/*`, con el CI en verde |
 | `feature/*` | Trabajo de una funcionalidad | Commits convencionales (`feat:`, `test:`, `ci:`, `docs:`, `perf:`) |
 
 Ramas de trabajo de este proyecto (en orden):
@@ -17,6 +41,31 @@ Ramas de trabajo de este proyecto (en orden):
 5. `feature/ci-cd`: `ci.yml`, `cd.yml`, Dockerfiles, docker-compose, Render
 6. `feature/rendimiento`: plan JMeter
 7. `feature/documentacion`: README y documentos
+8. `feature/informes`: hallazgos, análisis de cobertura, estrategia de entrega, diagrama y ruleset
+
+### Protección de `main` (ruleset activo)
+
+El ruleset se llama `Proteger main` (ID `28343111`) y su configuración exacta está en [`docs/ruleset-main.json`](ruleset-main.json).
+Para verlo: Settings → Rules → Rulesets.
+
+| Regla | Valor |
+|---|---|
+| Pull request obligatorio | Sí, con **0 aprobaciones** (proyecto individual) y solo merge commit |
+| Checks obligatorios | `Backend · mvn verify + JaCoCo`, `Frontend · lint + ng test + build`, `Seguridad · OWASP Dependency-Check`, `SonarCloud` |
+| Force-push | Bloqueado (`non_fast_forward`) |
+| Borrar la rama | Bloqueado (`deletion`) |
+
+### Revisión en un proyecto individual
+
+No hay otro integrante que apruebe, así que cada PR se **autorrevisa** con este checklist y el resultado queda como comentario en el PR:
+
+1. CI en verde en todos los jobs. Si falla, no se fusiona: se corrige con un commit nuevo y se enlaza el run fallido (PR #5 y #7).
+2. El número de pruebas del log coincide con el esperado (por ejemplo, `Tests run: 56, Failures: 0, Errors: 0` en el PR #2).
+3. El contenido del PR corresponde a su rama.
+4. Sin secretos (`git grep` de password, secret, token y claves) y `.env` sin versionar.
+5. Sin vulnerabilidades altas sin tratar (job Seguridad).
+6. Riesgos y pendientes anotados en el comentario (por ejemplo, el de concurrencia de RN-03 en el PR #1).
+7. Fusión con merge commit (`gh pr merge --merge`).
 
 ## 2. Pasos para publicarlo en GitHub
 
@@ -31,7 +80,7 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 2. Abre los PR **en orden** hacia `develop` (cada rama parte de la anterior) y fusiona cada uno con el CI en verde:
    `feature/reglas-negocio → develop`, luego `feature/pruebas-backend → develop`, y así hasta `feature/documentacion`.
 3. PR de release `develop → main`. Al fusionarlo, `cd.yml` publica las imágenes `1.0.0`, crea la etiqueta `v1.0.0` y despliega.
-4. Settings → Branches → protege `main` y `develop` (PR obligatorio, checks `Backend` y `Frontend`).
+4. `main` ya está protegida con el ruleset `Proteger main` (ver la sección 1).
 
 ## 3. Secretos y variables (Settings → Secrets and variables → Actions)
 

@@ -3,7 +3,7 @@
 Sistema de préstamos de biblioteca: **Spring Boot 4 (Java 21) + PostgreSQL 17 + Angular 22**.
 Incluye la estrategia de pruebas (Unidad 1) y el pipeline CI/CD con despliegue en contenedores (Unidad 2).
 
-> Integrantes: _(completar)_ · Curso: Pruebas y Despliegue de Software
+> Autor: _(completar)_ · Proyecto individual · Curso: Pruebas y Despliegue de Software
 
 ## Estructura
 
@@ -56,15 +56,20 @@ cd frontend && npm ci && npm start        # proxy /api → localhost:8080
 
 | Comando (carpeta) | Qué ejecuta | Resultado |
 |---|---|---|
-| `./mvnw test` (backend) | 56 pruebas: unitarias AAA, camino básico, Mockito, `@WebMvcTest`, `@SpringBootTest` (H2, no necesita PostgreSQL) | 56 ✔ |
-| `./mvnw verify` (backend) | Lo anterior + reporte y umbral JaCoCo ≥ 80 % | líneas 94,7 % · ramas 95,7 % |
-| `npm test` (frontend) | 23 pruebas Angular (TestBed + HttpTestingController) con cobertura | 23 ✔ · líneas 97,7 % |
+| `./mvnw test` (backend) | 58 pruebas: unitarias AAA, camino básico, Mockito, `@WebMvcTest`, `@SpringBootTest` (H2, no necesita PostgreSQL) | 58 ✔ |
+| `./mvnw verify` (backend) | Lo anterior + reporte y umbral JaCoCo ≥ 80 % | líneas 94,7 % · ramas 97,8 % |
+| `npx ng test --watch=false --coverage` (frontend) | 23 pruebas Angular (TestBed + HttpTestingController) con cobertura | 23 ✔ · líneas 97,65 % |
 | `npx cypress run` (e2e, app levantada) | 3 flujos E2E | 6 ✔ |
 | `npx newman run postman/coleccion.json -e postman/entorno.json` (raíz, backend levantado) | 20 requests | 37 aserciones ✔ |
 | `jmeter -n -t performance/bibliotech-carga.jmx ...` | Carga y estrés | ver `performance/README.md` |
 
 Reportes: `backend/target/site/jacoco/index.html` y `frontend/coverage/bibliotech-v2fe/index.html`.
 Salidas guardadas en `docs/evidencias/`.
+
+> **Cobertura en Angular 22:** el builder de pruebas es `@angular/build:unit-test` (Vitest), que ya no tiene la opción de Karma
+> `--code-coverage`: `ng test --watch=false --code-coverage` termina con `Error: Unknown argument: code-coverage`.
+> El comando equivalente es **`ng test --watch=false --coverage`**. Además, la cobertura ya está activada por defecto en `angular.json`
+> (`"coverage": true`), así que `ng test --watch=false` (o `npm test`) también genera el reporte.
 
 ## CI/CD
 

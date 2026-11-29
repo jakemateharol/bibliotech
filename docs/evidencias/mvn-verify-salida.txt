@@ -1,14 +1,14 @@
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.28 s -- in @SpringBootTest · API de extremo a extremo
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.890 s -- in @WebMvcTest · /api/libros
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.710 s -- in @WebMvcTest · /api/prestamos y /api/estudiantes
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.137 s -- in @SpringBootTest · servicios con base de datos real (H2)
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in Mockito · LibroService y EstudianteService
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in Mockito · PrestamoService
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in Camino básico · devolverLibro() · V(G)=3
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in Camino básico · registrarPrestamo() · V(G)=6
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in RN-02 · Registrar estudiante (JUnit, patrón AAA)
-Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in RN-01 · Registrar libro (JUnit, patrón AAA)
-Tests run: 56, Failures: 0, Errors: 0, Skipped: 0
-[INFO] All coverage checks have been met.
-[INFO] BUILD SUCCESS
-JaCoCo lineas 94.7% (178/188) ramas 95.7% (44/46)
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.55 s -- in @SpringBootTest · API de extremo a extremo
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.502 s -- in @WebMvcTest · /api/libros
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.718 s -- in @WebMvcTest · /api/prestamos y /api/estudiantes
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.387 s -- in @SpringBootTest · servicios con base de datos real (H2)
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.895 s -- in Mockito · LibroService y EstudianteService
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in Mockito · PrestamoService
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in Camino básico · devolverLibro() · V(G)=3
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in Camino básico · registrarPrestamo() · V(G)=6
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in RN-02 · Registrar estudiante (JUnit, patrón AAA)
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.273 s -- in RN-01 · Registrar libro (JUnit, patrón AAA)
+Tests run: 58, Failures: 0, Errors: 0, Skipped: 0
+All coverage checks have been met.
+BUILD SUCCESS
+JaCoCo lineas 94.7% (178/188) ramas 97.8% (45/46)
