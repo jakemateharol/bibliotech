@@ -131,13 +131,13 @@ Si alguna etapa falla, el pipeline se detiene y la versión anterior sigue en pr
   <tr><td>Fallida (PR #7)</td><td><code>46283266592</code></td><td>Job Seguridad: la rama usaba el <code>ci.yml</code> anterior y OWASP se ejecutó sin <code>NVD_API_KEY</code> → <code>NvdApiException: NVD Returned Status Code: 524</code></td><td>Commit <code>7a42bda</code>: merge de <code>develop</code> (OWASP opcional sin clave) → run <code>46284115030</code> en verde</td></tr>
   <tr><td>Exitosa</td><td><code>46284115030</code></td><td colspan="2">Los 4 jobs en verde: Backend, Frontend, SonarCloud (quality gate) y Seguridad</td></tr>
 </table>
-<p>SonarCloud (API, 29/11/2026, rama <code>main</code>): quality gate <b>OK</b>, cobertura 94,7 %, 0 bugs, 0 vulnerabilidades, 0 code smells, 0 % de duplicación, 1005 líneas (<code>docs/evidencias-u2/u2-sonarcloud.txt</code>).</p>
+<p>SonarCloud (API, 29/11/2026, rama <code>main</code>): quality gate <b>Passed</b>, cobertura <b>95,0 %</b>, 0 bugs, 0 vulnerabilidades, 0 code smells, 0 % de duplicación, 1023 líneas (<code>docs/evidencias-u2/u2-sonarcloud.txt</code>). SonarCloud marca además 30 <i>dependency risks</i> (calificación C) en su análisis de dependencias; no bloquean el quality gate y quedan para revisar junto con OWASP (sección 10).</p>
 <!--EVID-U2-CI-->
 <div class="figs">
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-fallido-pr5.png" alt=""><figcaption>CI FALLIDO del PR #5: el job Seguridad falla en <code>npm audit</code></figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-corregido-pr5.png" alt=""><figcaption>Causa y corrección en el PR #5: commit <code>9e886fc</code> y segundo intento en verde</figcaption></figure>
 <figure style="width:32%"><img src="../evidencias-u2/u2-ci-exitoso.png" alt=""><figcaption>CI EXITOSO tras la corrección: Backend, Frontend, Seguridad y SonarCloud</figcaption></figure>
-<figure style="width:32%"><img src="../evidencias-u2/u2-sonarcloud-gate.png" alt=""><figcaption>SonarCloud · PR #24 (<code>develop</code> → <code>main</code>): quality gate Passed, 0 issues nuevos</figcaption></figure>
+<figure style="width:32%"><img src="../evidencias-u2/u2-sonarcloud-main.png" alt=""><figcaption>SonarCloud · rama <code>main</code>: quality gate Passed, cobertura 95,0 %, 0 issues</figcaption></figure>
 </div>
 <!--/EVID-U2-CI-->
 
