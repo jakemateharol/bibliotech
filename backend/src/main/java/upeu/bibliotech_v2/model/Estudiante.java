@@ -1,23 +1,37 @@
 package upeu.bibliotech_v2.model;
+
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "estudiantes")
 public class Estudiante {
 
+    public static final String ACTIVO = "ACTIVO";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true, length = 15)
+    private String dni;
+
+    @Column(nullable = false)
     private String nombre;
+
+    @Column(nullable = false)
     private String estado;
 
     public Estudiante() {
     }
 
-    public Estudiante(String nombre, String estado) {
+    public Estudiante(String dni, String nombre, String estado) {
+        this.dni = dni;
         this.nombre = nombre;
         this.estado = estado;
+    }
+
+    public boolean estaActivo() {
+        return ACTIVO.equalsIgnoreCase(estado);
     }
 
     public Long getId() {
@@ -26,6 +40,14 @@ public class Estudiante {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getDni() {
+        return dni;
+    }
+
+    public void setDni(String dni) {
+        this.dni = dni;
     }
 
     public String getNombre() {

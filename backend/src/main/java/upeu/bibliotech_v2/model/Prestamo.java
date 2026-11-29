@@ -3,36 +3,43 @@ package upeu.bibliotech_v2.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
-
 @Entity
 @Table(name = "prestamos")
 public class Prestamo {
+
+    public static final String ACTIVO = "ACTIVO";
+    public static final String DEVUELTO = "DEVUELTO";
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "estudiante_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "estudiante_id", nullable = false)
     private Estudiante estudiante;
 
-    @ManyToOne
-    @JoinColumn(name = "libro_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "libro_id", nullable = false)
     private Libro libro;
 
+    @Column(name = "fecha_prestamo", nullable = false)
     private LocalDate fechaPrestamo;
 
+    @Column(nullable = false)
     private String estado;
 
     public Prestamo() {
     }
 
-    public Prestamo(Estudiante estudiante, Libro libro,
-                    LocalDate fechaPrestamo, String estado) {
+    public Prestamo(Estudiante estudiante, Libro libro, LocalDate fechaPrestamo, String estado) {
         this.estudiante = estudiante;
         this.libro = libro;
         this.fechaPrestamo = fechaPrestamo;
         this.estado = estado;
+    }
+
+    public boolean estaActivo() {
+        return ACTIVO.equals(estado);
     }
 
     public Long getId() {
