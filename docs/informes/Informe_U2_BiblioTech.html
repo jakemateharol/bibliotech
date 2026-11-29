@@ -59,6 +59,7 @@ se despliega con HTTPS (CD).</p>
   <tr><td>7</td><td><code>feature/documentacion → develop</code></td><td>README, documentación e informes</td></tr>
   <tr><td>8</td><td><code>develop → main</code></td><td>Release 1.0.0</td></tr>
 </table>
+<p>PR en GitHub: <code>https://github.com/jakemateharol/bibliotech/pulls?q=is%3Apr</code> (#1 a #7 hacia <code>develop</code>; el #5 tuvo un primer run fallido, documentado en la sección 8).</p>
 <p class="nota">Insertar captura de la lista de PR fusionados (GitHub → Pull requests → Closed).</p>
 
 <h2>3. Integración continua · <code>.github/workflows/ci.yml</code></h2>
@@ -67,8 +68,8 @@ se despliega con HTTPS (CD).</p>
   <tr><th>Job</th><th>Pasos</th><th>Criterio de fallo</th></tr>
   <tr><td>Backend</td><td>Java 21 con <b>caché de Maven</b> → <code>mvn -B verify</code> → resumen de cobertura → artefactos (JaCoCo, surefire)</td><td>Alguna prueba falla o JaCoCo &lt; 80 % en líneas o ramas</td></tr>
   <tr><td>Frontend</td><td>Node 24 con <b>caché de npm</b> → <code>npm ci</code> → <code>ng lint</code> → <code>ng test --watch=false</code> (con cobertura) → <code>ng build</code></td><td>Error de lint, prueba fallida o build roto</td></tr>
-  <tr><td>SonarCloud</td><td>Descarga reportes de cobertura → análisis → <code>sonar.qualitygate.wait=true</code> (en PR y en main)</td><td>Quality gate no aprobado</td></tr>
-  <tr><td>Seguridad</td><td><b>OWASP Dependency-Check</b> (<code>mvn org.owasp:dependency-check-maven:check</code>, base NVD en caché) + <code>npm audit</code></td><td>Vulnerabilidad con CVSS ≥ 7 o severidad <i>high</i></td></tr>
+  <tr><td>SonarCloud</td><td>Organización <code>harol-bibliotech</code>, proyecto <code>harol-bibliotech_bibliotech</code>: descarga reportes de cobertura → análisis → <code>sonar.qualitygate.wait=true</code> (en PR y en main)</td><td>Quality gate no aprobado</td></tr>
+  <tr><td>Seguridad</td><td><b>OWASP Dependency-Check</b> (<code>mvn org.owasp:dependency-check-maven:check</code>, base NVD en caché; se omite con aviso si falta <code>NVD_API_KEY</code>) + <code>npm audit</code></td><td>Vulnerabilidad con CVSS ≥ 7 o severidad <i>high</i></td></tr>
 </table>
 <p>Resultados locales de los mismos comandos: <span class="ok">backend 56/56 ✔, JaCoCo 94,7 % líneas / 95,7 % ramas; frontend 23/23 ✔, lint sin errores, build correcto.</span></p>
 <p class="nota">Insertar capturas: ejecución del workflow CI en verde (4 jobs), resumen de cobertura, uso de caché y quality gate de SonarCloud.</p>
@@ -130,10 +131,14 @@ jmeter -n -t performance/bibliotech-carga.jmx -JUSUARIOS=200 -JRAMPA=20 -l perfo
 reportes HTML y JSON, falla con CVSS ≥ 7, excluye el alcance de pruebas) y <code>npm audit --omit=dev</code> sobre el frontend.
 Dependabot propone actualizaciones semanales de Maven y npm hacia <code>develop</code>.</p>
 <table>
-  <tr><th>Dependencia</th><th>CVE</th><th>Severidad</th><th>Acción</th></tr>
-  <tr><td>____</td><td>____</td><td>____</td><td>____</td></tr>
+  <tr><th>Dependencia</th><th>Aviso</th><th>Severidad</th><th>Acción</th></tr>
+  <tr><td><code>@angular/router</code> 22.0.0 – 22.2.0</td><td>GHSA-62vg-58rm-qff7 y GHSA-57xq-rjx2-v5xh (DoS en SSR)</td><td>Alta</td><td>Actualizado <code>@angular/*</code> a 22.3.0</td></tr>
+  <tr><td><code>zod</code> &lt; 4.6.6 (transitiva)</td><td>GHSA-mrhx-c7xc-m3w5 (agotamiento de memoria)</td><td>Alta</td><td>Actualizado a 4.6.7</td></tr>
 </table>
-<p class="nota">Completar con el reporte <code>dependency-check-report.html</code> (artefacto <i>owasp-dependency-check</i> del CI). Si no hay hallazgos, indicar "0 vulnerabilidades con CVSS ≥ 7".</p>
+<p>Estos hallazgos los detectó el propio pipeline: el job <i>Seguridad</i> del PR #5 falló en <code>npm audit</code>
+(run <code>https://github.com/jakemateharol/bibliotech/actions/runs/46281307650</code>). Se corrigió con el commit <code>9e886fc</code>
+y el CI volvió a verde, con <code>npm audit</code> en 0 vulnerabilidades.</p>
+<p class="nota">Cuando se configure <code>NVD_API_KEY</code>, añadir el resultado de OWASP Dependency-Check del backend (artefacto <i>owasp-dependency-check</i>). Mientras falte la clave, el paso se omite con aviso.</p>
 
 <h2>9. Conclusiones</h2>
 <ul>

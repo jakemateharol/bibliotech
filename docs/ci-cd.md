@@ -38,7 +38,7 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 | Nombre | Tipo | Para qué | Dónde se obtiene |
 |---|---|---|---|
 | `SONAR_TOKEN` | Secret | Análisis SonarCloud | sonarcloud.io → My Account → Security |
-| `NVD_API_KEY` | Secret | OWASP Dependency-Check | nvd.nist.gov/developers/request-an-api-key (gratis) |
+| `NVD_API_KEY` | Secret | OWASP Dependency-Check (opcional: sin ella el paso se omite con aviso y el CI no falla) | nvd.nist.gov/developers/request-an-api-key (gratis) |
 | `RENDER_DEPLOY_HOOK_BACKEND` | Secret | Desplegar backend | Render → servicio backend → Settings → Deploy Hook |
 | `RENDER_DEPLOY_HOOK_FRONTEND` | Secret | Desplegar frontend | Render → servicio frontend → Settings → Deploy Hook |
 | `APP_URL` | Variable | Prueba de humo HTTPS | URL `https://...onrender.com` del frontend |
@@ -47,10 +47,16 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 
 ## 4. SonarCloud
 
-1. sonarcloud.io → entrar con GitHub → *Analyze new project* → elige el repositorio.
+| Dato | Valor |
+|---|---|
+| Organización | `harol-bibliotech` |
+| Project key | `harol-bibliotech_bibliotech` |
+| Configuración | `sonar-project.properties` (`ci.yml` solo añade `sonar.qualitygate.wait=true`) |
+| Cuándo corre | En cada PR y en `main` (el plan gratuito no analiza ramas sueltas) |
+
+1. sonarcloud.io → organización `harol-bibliotech` → *Analyze new project* → elige el repositorio.
 2. Desactiva *Automatic Analysis* (el análisis lo hace el CI).
 3. Crea el token y guárdalo como `SONAR_TOKEN`.
-   La organización y la clave se calculan solas en `ci.yml` (`<usuario>` y `<usuario>_<repositorio>`).
 
 ## 5. Despliegue con HTTPS (Render)
 
@@ -71,4 +77,7 @@ git push origin feature/reglas-negocio feature/pruebas-backend feature/frontend-
 
 * Sin contraseñas en el repositorio: `.env` en `.gitignore`, `application-prod.properties` sin valores por defecto.
 * Perfiles Spring: `dev` (local) y `prod` (contenedores y nube).
-* OWASP Dependency-Check en cada push (falla con CVSS ≥ 7) + `npm audit` + Dependabot semanal.
+* OWASP Dependency-Check en cada push si existe `NVD_API_KEY` (falla con CVSS ≥ 7) + `npm audit --omit=dev --audit-level=high` + Dependabot semanal.
+* Hallazgo real del CI (PR #5, run https://github.com/jakemateharol/bibliotech/actions/runs/46281307650): `npm audit` detectó
+  `@angular/router` ≤ 22.2.0 (GHSA-62vg-58rm-qff7, GHSA-57xq-rjx2-v5xh) y `zod` < 4.6.6 (GHSA-mrhx-c7xc-m3w5), ambos de severidad alta.
+  Se corrigió actualizando `@angular/*` a 22.3.0 y `zod` a 4.6.7 (commit `9e886fc`) y el CI volvió a verde.
